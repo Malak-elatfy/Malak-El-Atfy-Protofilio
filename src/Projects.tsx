@@ -62,8 +62,8 @@ export function CaseStudy({ project: p }: { project: Project }) {
         <h4>{p.description}</h4>
         <p>{p.story}</p>
         <b>{p.role}</b>
-        <p>{p.technologies.join(" · ")}</p>
-        <small>{p.result}</small>
+        {p.technologies.length > 0 && <p>{p.technologies.join(" · ")}</p>}
+        {p.result && <small>{p.result}</small>}
         <Resources links={p.links} />
       </div>
     </>

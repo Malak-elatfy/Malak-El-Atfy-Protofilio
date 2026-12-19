@@ -250,6 +250,50 @@ export const projects: Project[] = [
     cover: "/art/climate.webp",
     links: { demo: "", github: "", video: "", linkedin: "", documentation: "" },
   },
+  {
+    name: "FIKR",
+    year: "2026",
+    category: "Software",
+    tags: ["Startups"],
+    role: "FinTech Got Talent · Team project",
+    description: "Gamified financial literacy platform",
+    technologies: [],
+    status: "Competition project",
+    story:
+      "Our team worked on FIKR, a learning platform that uses game mechanics to teach financial literacy. We reached the top four teams in FinYology’s FinTech Got Talent.",
+    result: "FinYology · Top 4 teams",
+    cover: "/art/fikr.webp",
+    links: {},
+  },
+  {
+    name: "Logic Design Projects",
+    year: "2026",
+    category: "Embedded & IoT",
+    tags: [],
+    role: "Embedded systems",
+    description: "Digital logic design projects",
+    technologies: ["Digital logic"],
+    status: "Project collection",
+    story:
+      "I explored how digital logic shapes hardware behavior through a series of embedded systems projects.",
+    result: "",
+    cover: "/art/logic.webp",
+    links: {},
+  },
+  {
+    name: "Smart Security System",
+    year: "2026",
+    category: "Embedded & IoT",
+    tags: [],
+    role: "Embedded systems",
+    description: "Embedded hardware for smart security",
+    technologies: [],
+    status: "Engineering project",
+    story: "I applied embedded systems engineering to a smart security system.",
+    result: "",
+    cover: "/art/security.webp",
+    links: {},
+  },
 ];
 export const tracks = [
   [
@@ -329,7 +373,7 @@ export const timeline = [
         category: "Runner-up",
       },
       {
-        title: "ISEF to BASEF Finals · Bibliotheca Alexandrina",
+        title: "BASEF Finals · Bibliotheca Alexandrina, following ISEF qualification",
         category: "Scientific research · Embedded systems · Finalist",
       },
       {
@@ -354,7 +398,7 @@ export const timeline = [
         category: "Project",
       },
       {
-        title: "Climathon Hackathon",
+        title: "Climathon Hackathon · Innovation Hacker",
         category: "Participant",
       },
     ],
@@ -410,9 +454,10 @@ export const timeline = [
     year: 2026,
     stage: "Present",
     skills:
-      "RAG · Time-series analysis · Agentic workflows · Business modeling · n8n · Full-stack development",
-    projects: [0, 1, 2, 5],
-    experience: "ITIDA / TIEC · Attijariwafa Bank Egypt · Rally-HUE",
+      "RAG · Time-series analysis · Agentic workflows · Business modeling · n8n · Full-stack development · Data engineering · Digital logic · Product management · Digital marketing",
+    projects: [0, 1, 2, 5, 11, 12, 13],
+    experience:
+      "ITIDA / TIEC · Attijariwafa Bank Egypt · Rally-HUE · DEPI · Sprints × Microsoft · Freelancing",
     milestones: [
       {
         title: "DevOpsDays Cairo · Sanad AI, Top 10 student teams",
@@ -423,13 +468,18 @@ export const timeline = [
         category: "Semi-finalist",
       },
       {
-        title: "Global Entrepreneurship Festival · Selected for the pitch stage, Nov 6–8",
+        title: "Global Entrepreneurship Festival (GEF) · Qualified to pitch, Nov 6–8",
         category: "Pitch selection",
       },
       {
         title: "IEEE CASS Student Design Competition",
         category: "Finalist",
       },
+      {
+        title: "FinYology · FinTech Got Talent — FIKR, gamified financial literacy platform",
+        category: "Top 4 teams",
+      },
+      { title: "Red Stone Competition · Embedded systems", category: "Finalist" },
     ],
   },
 ];
@@ -459,6 +509,8 @@ export const experience = [
       "Faculty of Artificial Intelligence",
       "Level 2 · GPA: Very Good · New Damietta, Egypt · Expected graduation July 2029",
     ],
+    ["2026", "Digital Egypt Pioneers Initiative (DEPI)", "Data Engineering Intern"],
+    ["2026", "Independent work", "Freelancing"],
   ],
   [
     ["Nov – Dec 2026", "MCC, HUE", "Autonomous Robotics Speaker"],
@@ -501,6 +553,8 @@ export const experience = [
       "University of Missouri & Egyptian Ministry of Planning",
     ],
     ["", "Young Researcher Program", "Ministry of Education"],
+    ["2026", "Sprints × Microsoft", "Advanced AI & Machine Learning · Certificate"],
+    ["2026", "Sprints × Microsoft", "Digital Marketing"],
   ],
 ];
 export const skills = [
@@ -512,13 +566,13 @@ export const skills = [
   ],
   [
     "Data Science & Analytics",
-    "NumPy · SymPy · Matplotlib · Chroma · SQLite",
+    "Data engineering · NumPy · SymPy · Matplotlib · Chroma · SQLite",
     "From numerical methods to quality-checking lake observations for NASA Space Apps.",
     2,
   ],
   [
     "Embedded Systems & IoT",
-    "Arduino · NodeMCU · ESP32 · LoRa · ESP-Mesh · Circuit planning · 3D enclosure design",
+    "Digital logic · Arduino · NodeMCU · ESP32 · LoRa · ESP-Mesh · Circuit planning · 3D enclosure design",
     "Sensor dashboards in AtmosSmart → offline-first mesh design in Raqeeb.",
     0,
   ],
@@ -536,7 +590,7 @@ export const skills = [
   ],
   [
     "Entrepreneurship & Product",
-    "Design thinking · Business Model Canvas · Market validation · Feasibility · Financial modeling · Go-to-market · Pitching · Project management",
+    "Product management · Design thinking · Business Model Canvas · Market validation · Feasibility · Financial modeling · Go-to-market · Pitching · Project management",
     "InnovEgypt training → Rally acceleration → wearable business modeling.",
     0,
   ],
@@ -548,7 +602,7 @@ export const skills = [
   ],
   [
     "Marketing & Leadership",
-    "AI marketing · Brand identity · Photoshop · Illustrator · UI/UX concepts · Motion design · Content creation · Partnerships · Events · Team leadership",
+    "Digital marketing · AI marketing · Brand identity · Photoshop · Illustrator · UI/UX concepts · Motion design · Content creation · Partnerships · Events · Team leadership",
     "From graphic design at Discovery Ambassadors to cross-functional business development at Rally-HUE.",
     1,
   ],
@@ -792,12 +846,14 @@ export const chapters: Record<number, Chapter> = {
     lanes: [
       [
         {
-          topic: "Agentic AI & ML research",
+          topic: "n8n · Agentic AI & ML research",
           detail: "Engineering n8n workflows and researching and developing AI/ML models.",
         },
         {
-          project: 2,
+          experience: [2, 12],
         },
+        { experience: [0, 4] },
+        { project: 2 },
         {
           project: 5,
         },
@@ -821,6 +877,9 @@ export const chapters: Record<number, Chapter> = {
         {
           project: 0,
         },
+        { project: 12 },
+        { project: 13 },
+        { award: 5 },
         {
           experience: [1, 0],
         },
@@ -830,8 +889,12 @@ export const chapters: Record<number, Chapter> = {
       ],
       [
         {
-          project: 1,
+          project: 11,
         },
+        { award: 4 },
+        { topic: "Product management", detail: "Product development and business strategy." },
+        { experience: [2, 13] },
+        { project: 1 },
         {
           project: 0,
         },
@@ -859,6 +922,9 @@ export const chapters: Record<number, Chapter> = {
       ],
     ],
     shared: [
+      {
+        experience: [0, 5],
+      },
       {
         topic: "Advanced full-stack development",
         detail: "Enterprise automation integrations.",

@@ -403,7 +403,8 @@ dialog {
   flex-direction: column;
 }
 .project:nth-child(-n + 2),
-.project:nth-last-child(-n + 2):nth-child(n + 9) {
+.project:nth-last-child(2):nth-child(3n),
+.project:nth-last-child(2):nth-child(3n) + .project {
   grid-column: span 3;
 }
 .projectart,

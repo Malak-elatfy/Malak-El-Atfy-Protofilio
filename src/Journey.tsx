@@ -106,9 +106,7 @@ export default function Journey({
           <Icon />
           <span>
             {p.name}
-            <small>
-              {p.description} · {p.technologies.join(" / ")}
-            </small>
+            <small>{[p.description, p.technologies.join(" / ")].filter(Boolean).join(" · ")}</small>
           </span>
           <ArrowUpRight />
         </button>
