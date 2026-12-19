@@ -59,7 +59,8 @@ export default function App() {
   const [menu, setMenu] = useState(false),
     [active, setActive] = useState(0),
     [track, setTrack] = useState<number | null>(null),
-    [project, setProject] = useState(0),
+    [project, setProject] = useState<number | null>(null),
+    [visited, setVisited] = useState(new Set<number>()),
     [skill, setSkill] = useState(0),
     [tab, setTab] = useState(0),
     [milestone, setMilestone] = useState<number[] | null>(null);
@@ -70,6 +71,7 @@ export default function App() {
   }
   const dialog = useRef<HTMLDialogElement>(null);
   function open(i: number) {
+    setVisited((old) => new Set(old).add(i));
     setMilestone(null);
     setProject(i);
     dialog.current?.showModal();
@@ -210,8 +212,7 @@ export default function App() {
           />
         </section>
         <section id="Projects" className="wrap block">
-          <Heading id={3} title="Project Vault" />
-          <Vault open={open} />
+          <Vault open={open} visited={visited} />
         </section>
         <section id="Startups" className="wrap block color2">
           <Heading id={4} title="Startup Lab" />
@@ -342,6 +343,12 @@ export default function App() {
         </section>
       </main>
       <dialog
+        className={milestone ? undefined : "projectDialog"}
+        onClose={(event) => {
+          if (event.currentTarget.open) return;
+          setProject(null);
+          setMilestone(null);
+        }}
         aria-label={milestone ? "Milestone details" : "Project details"}
         ref={dialog}
         onClick={(e) => {
@@ -355,7 +362,13 @@ export default function App() {
           {milestone ? (
             <Milestone year={milestone[0]} index={milestone[1]} open={open} />
           ) : (
-            <CaseStudy project={projects[project]} />
+            project !== null && (
+              <CaseStudy
+                key={project}
+                project={projects[project]}
+                close={() => dialog.current?.close()}
+              />
+            )
           )}
         </div>
       </dialog>

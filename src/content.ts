@@ -1,7 +1,12 @@
 export type ProjectLinks = Partial<
-  Record<"demo" | "github" | "video" | "linkedin" | "documentation", string>
+  Record<"demo" | "github" | "video" | "linkedin" | "documentation" | "pitch", string>
 >;
 export interface Project {
+  signature: string;
+  accent: string;
+  feature?: { rank: number; title: string; cover?: string };
+  study?: [string, string][];
+
   name: string;
   year: string;
   category: string;
@@ -21,11 +26,33 @@ export const filters = [
   "Embedded & IoT",
   "Robotics",
   "Software",
-  "Research",
   "Startups",
+  "Research",
 ];
 export const projects: Project[] = [
   {
+    signature: "shield",
+    accent: "#4bedcc",
+    feature: { rank: 3, title: "Raqeeb" },
+    study: [
+      ["Problem", "Emergency alerts still need a route when Wi-Fi is unavailable."],
+      [
+        "Product concept",
+        "An offline-first safety wearable with four colorways and six attachment configurations.",
+      ],
+      [
+        "Sensor integration",
+        "The design combines IMU motion input and GPS location with NB-IoT, mesh connectivity and NFC.",
+      ],
+      [
+        "Software design",
+        "Separate emergency logic for children, adults and users with special needs. The alert latency goal is under 200 ms, not a measured result.",
+      ],
+      [
+        "My contribution",
+        "I designed the wearable architecture and emergency logic, specified attachment options and modeled production costs.",
+      ],
+    ],
     name: "Raqeeb",
     year: "2026",
     category: "Embedded & IoT",
@@ -47,6 +74,45 @@ export const projects: Project[] = [
     },
   },
   {
+    signature: "radar",
+    accent: "#cb9aff",
+    feature: { rank: 1, title: "SESHAT", cover: "/art/venture.webp" },
+    study: [
+      [
+        "Startup vision",
+        "Give Arabic-speaking founders a practical way to decide what to test before committing to a build.",
+      ],
+      [
+        "Problem",
+        "An early idea can be difficult to evaluate, especially when the next step depends on finding the right support program.",
+      ],
+      [
+        "Solution",
+        "Pair an idea-readiness assessment with relevant incubator and competition matches.",
+      ],
+      [
+        "Product overview",
+        "Arabic-first idea validation for early-stage founders. EDA pre-screening is limited to risk flags with mandatory disclaimers, not regulatory approval.",
+      ],
+      [
+        "AI validation engine",
+        "Retrieval-augmented generation connects stored context to Claude for idea assessment.",
+      ],
+      [
+        "Target market",
+        "Arabic-speaking founders, with universities and incubators as potential distribution channels.",
+      ],
+      [
+        "Competitive positioning",
+        "Language, readiness scoring and opportunity matching are combined in one workflow. This is a positioning hypothesis, not a measured market advantage.",
+      ],
+      ["Product roadmap", "No release schedule or planned features have been announced here."],
+      [
+        "My contribution",
+        "I founded Sanad AI and designed the proposed B2B2C model and the limits on regulatory pre-screening.",
+      ],
+      ["Team", "Student team · DevOpsDays Cairo 2026."],
+    ],
     name: "Sanad AI / SESHAT",
     year: "2026",
     category: "AI & Data",
@@ -68,6 +134,8 @@ export const projects: Project[] = [
     },
   },
   {
+    signature: "ripple",
+    accent: "#48ceff",
     name: "NUN",
     year: "2026",
     category: "AI & Data",
@@ -89,6 +157,8 @@ export const projects: Project[] = [
     },
   },
   {
+    signature: "prism",
+    accent: "#ffa869",
     name: "Lumina-X",
     year: "2025",
     category: "AI & Data",
@@ -110,6 +180,8 @@ export const projects: Project[] = [
     },
   },
   {
+    signature: "wind",
+    accent: "#8af4b6",
     name: "AtmosSmart",
     year: "2023–24",
     category: "Embedded & IoT",
@@ -131,6 +203,8 @@ export const projects: Project[] = [
     },
   },
   {
+    signature: "agent",
+    accent: "#649aff",
     name: "Research AI Agent",
     year: "2026",
     category: "AI & Data",
@@ -152,6 +226,8 @@ export const projects: Project[] = [
     },
   },
   {
+    signature: "beacon",
+    accent: "#5be3ff",
     name: "SmartGuide",
     year: "",
     category: "Embedded & IoT",
@@ -173,6 +249,8 @@ export const projects: Project[] = [
     },
   },
   {
+    signature: "math",
+    accent: "#e89aff",
     name: "Numerix",
     year: "2025–26",
     category: "Software",
@@ -194,6 +272,8 @@ export const projects: Project[] = [
     },
   },
   {
+    signature: "sigma",
+    accent: "#f7be64",
     name: "Statistical Quality Control System",
     year: "2025–26",
     category: "AI & Data",
@@ -215,6 +295,8 @@ export const projects: Project[] = [
     },
   },
   {
+    signature: "pulse",
+    accent: "#ff87ad",
     name: "Healthcare Patient Portal",
     year: "2025–26",
     category: "Software",
@@ -236,6 +318,8 @@ export const projects: Project[] = [
     },
   },
   {
+    signature: "earth",
+    accent: "#64d4bb",
     name: "Climate Change Platform",
     year: "2022",
     category: "Software",
@@ -251,6 +335,20 @@ export const projects: Project[] = [
     links: { demo: "", github: "", video: "", linkedin: "", documentation: "" },
   },
   {
+    signature: "crystal",
+    accent: "#ffd67c",
+    feature: { rank: 2, title: "FIKR", cover: "/art/quest.webp" },
+    study: [
+      [
+        "The challenge",
+        "How can financial literacy feel like something to practice rather than a lesson to memorize?",
+      ],
+      [
+        "The product",
+        "Our team used game mechanics to support financial literacy on a learning platform. Specific in-product missions and technical architecture have not been published here.",
+      ],
+      ["Competition", "FIKR was our team project for FinTech Got Talent."],
+    ],
     name: "FIKR",
     year: "2026",
     category: "Software",
@@ -266,6 +364,8 @@ export const projects: Project[] = [
     links: {},
   },
   {
+    signature: "logic",
+    accent: "#a5dd69",
     name: "Logic Design Projects",
     year: "2026",
     category: "Embedded & IoT",
@@ -281,6 +381,8 @@ export const projects: Project[] = [
     links: {},
   },
   {
+    signature: "scan",
+    accent: "#55bbff",
     name: "Smart Security System",
     year: "2026",
     category: "Embedded & IoT",
