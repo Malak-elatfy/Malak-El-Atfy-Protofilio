@@ -1546,3 +1546,470 @@ h1 span {
     animation-delay: 0s !important;
   }
 }
+
+/* Section index */
+.contents,
+.indexPanel a,
+.laneTitle,
+.yearRail button,
+.hub,
+.hub small,
+.shared h4,
+.lane > p,
+.roadmap button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.contents {
+  padding: 10px 16px;
+  border-radius: 24px;
+  background: #162141;
+  border: 1px solid #96baff40;
+  font-size: 14px;
+  font-weight: 700;
+}
+.contents svg,
+.indexPanel svg {
+  width: 18px;
+  height: 18px;
+}
+.contents[aria-expanded="true"],
+.indexPanel a[aria-current] {
+  color: #70dfff;
+  background: #133056;
+}
+.indexPanel {
+  position: absolute;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: min(760px, 94vw);
+  top: calc(100% + 8px);
+  right: 5%;
+  padding: 16px;
+  border: 1px solid #8ca6e55c;
+  border-radius: 22px;
+  background: #080e24f7;
+  box-shadow: 0 20px 70px #000a;
+  animation: rise 0.3s both;
+  max-height: 75dvh;
+  overflow: auto;
+}
+.indexPanel a {
+  padding: 18px 14px;
+  background: #ffffff06;
+  border-radius: 12px;
+}
+.indexPanel a:hover {
+  background: #18274c;
+}
+.indexPanel small {
+  margin-left: auto;
+  font-size: 11px;
+  opacity: 0.8;
+}
+/* Rim light and role previews */
+.scene:before {
+  content: "";
+  position: absolute;
+  inset: 2% 13% 16%;
+  background: radial-gradient(ellipse at 48% 42%, #6593ff60, transparent 66%);
+  pointer-events: none;
+}
+.face img {
+  filter: drop-shadow(-5px 1px 10px #2ebfff61) drop-shadow(7px 2px 14px #9257fa59);
+}
+.face {
+  mask-image: linear-gradient(black 56%, #000c 67%, transparent 81%);
+}
+.persona.color1 img {
+  filter: brightness(1.035) saturate(0.92);
+}
+.persona.color2 img {
+  filter: brightness(1.045) saturate(0.96);
+}
+.persona small {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 8px);
+  width: clamp(165px, 32cqw, 235px);
+  padding: 13px 16px;
+  transform: translateX(-50%);
+  background: #080f26f5;
+  box-shadow: 0 10px 34px #030817aa;
+  border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent);
+  border-radius: 15px;
+  color: #e2ecff;
+  font-size: 13px;
+  line-height: 1.55;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 -6px;
+  transition: 0.25s;
+  pointer-events: none;
+}
+.persona.color2 small {
+  top: auto;
+  bottom: calc(100% + 12px);
+}
+.persona:is(:hover, :focus-visible) {
+  z-index: 4;
+  animation-play-state: paused;
+}
+.persona:is(:hover, :focus-visible) small {
+  opacity: 1;
+  visibility: visible;
+  translate: none;
+}
+.scene:has(.color0:is(:hover, :focus-visible)) {
+  --orbit: #39ddf5;
+  --tilt: -9deg;
+}
+.scene:has(.color1:is(:hover, :focus-visible)) {
+  --orbit: #24d6a0;
+  --tilt: 10deg;
+}
+.scene:has(.color2:is(:hover, :focus-visible)) {
+  --orbit: #bb78ff;
+  --tilt: 16deg;
+}
+.rings,
+.rings g {
+  transition:
+    rotate 0.7s,
+    stroke 0.45s,
+    filter 0.45s;
+}
+.scene:has(.persona:is(:hover, :focus-visible)) .rings {
+  rotate: var(--tilt);
+  filter: drop-shadow(0 0 6px var(--orbit));
+}
+.scene:has(.persona:is(:hover, :focus-visible)) .rings g {
+  stroke: var(--orbit);
+}
+/* Unified annual career map */
+.atlas {
+  margin-top: 34px;
+  border: 1px solid #729cfa55;
+  border-radius: 24px;
+  padding: clamp(14px, 2.6vw, 42px);
+  background:
+    radial-gradient(ellipse at 50% 0, #192d566e, transparent 57%),
+    radial-gradient(#87acff1a 0.85px, transparent 1px) 0 0/21px 21px,
+    #060c20;
+}
+.yearRail {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  padding: 6px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: #070c1e;
+}
+.yearRail button {
+  justify-content: center;
+  padding: 14px 0;
+  border-radius: 12px;
+  color: #acbdda;
+  font-weight: 700;
+}
+.yearRail svg,
+.hub small svg {
+  width: 19px;
+  height: 19px;
+}
+.yearRail button:hover {
+  background: #132142;
+}
+.yearRail button[aria-pressed="true"] {
+  color: #fff;
+  background: linear-gradient(120deg, #164d91, #332884);
+  box-shadow:
+    inset 0 0 0 1px #63c7ff99,
+    0 4px 22px #2971ff30;
+}
+.yearRail button[aria-pressed="true"] svg {
+  color: #86eeff;
+}
+.hub {
+  margin: 32px auto 0;
+  justify-content: space-between;
+  max-width: 800px;
+  text-align: center;
+}
+.hub > div,
+.mapBody {
+  animation: rise 0.45s both;
+}
+.hub small {
+  justify-content: center;
+  color: #73dcff;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.13em;
+  margin-bottom: 12px;
+}
+.hub h3 {
+  font-size: clamp(20px, 2.1vw, 32px);
+  font-weight: 600;
+  text-wrap: balance;
+}
+.hub button {
+  border: 1px solid var(--line);
+  padding: 9px;
+  border-radius: 50%;
+  background: #142243;
+}
+.hub button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.branches {
+  width: 100%;
+  height: 68px;
+  margin-top: 14px;
+  overflow: visible;
+  filter: drop-shadow(0 0 4px #4a82f9);
+}
+.branches path {
+  stroke-width: 1.6;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  animation: draw 0.85s both;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.lanes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+}
+.lane {
+  margin: 0 2.6%;
+  border: 1px solid color-mix(in srgb, var(--tone) 36%, transparent);
+  background: linear-gradient(160deg, var(--shade), #090f23 180px);
+  border-radius: 18px;
+  position: relative;
+  scroll-margin-top: 32px;
+  transition: 0.3s;
+}
+.lane:before {
+  position: absolute;
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: var(--tone);
+  box-shadow: 0 0 13px var(--tone);
+  border-radius: 50%;
+  top: -6px;
+  left: calc(50% - 5px);
+}
+.lane[data-active="true"] {
+  border-color: var(--tone);
+  box-shadow: 0 0 25px color-mix(in srgb, var(--tone) 18%, transparent);
+}
+.lane.quiet {
+  --tone: #a2acc2;
+  --shade: #151e34;
+  border-style: dashed;
+}
+.laneTitle {
+  width: 100%;
+  padding: 22px 6%;
+  font-size: clamp(15px, 1.35vw, 20px);
+  font-weight: 750;
+  color: var(--tone);
+  text-align: left;
+}
+.laneTitle svg {
+  flex-shrink: 0;
+}
+.laneTitle:after {
+  content: "+";
+  margin-left: auto;
+}
+.laneTitle[aria-pressed="true"]:after {
+  content: "−";
+}
+.lane > p {
+  padding: 0 6% 22px;
+  font-size: 14px;
+  color: #9ca8c1;
+}
+.point {
+  display: grid;
+  grid-template-columns: 19px 1fr 15px;
+  gap: 12px;
+  align-items: start;
+  width: 100%;
+  text-align: left;
+  padding: 17px 6%;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.5;
+}
+.point svg {
+  width: 19px;
+  height: 19px;
+  color: var(--tone);
+}
+.point svg:last-child {
+  width: 15px;
+}
+.point small {
+  display: block;
+  color: #a6b6cf;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.point:hover {
+  color: var(--tone);
+  background: #ffffff05;
+}
+.mapBody details p {
+  padding: 0 6% 16px;
+  font-size: 13px;
+}
+.mapBody details[open] summary svg:last-child {
+  rotate: 90deg;
+}
+.roadmap {
+  padding: 16px 6%;
+  border-top: 1px solid var(--line);
+}
+.roadmap summary {
+  cursor: pointer;
+  color: var(--tone);
+  font-weight: 700;
+  font-size: 14px;
+}
+.roadmap button {
+  font-size: 13px;
+  margin-top: 12px;
+}
+.shared {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 30px 1% 0;
+  --tone: #f4c56a;
+}
+.shared h4 {
+  grid-column: 1/-1;
+  margin-bottom: 12px;
+  color: var(--tone);
+}
+.shared .point {
+  padding-inline: 10px;
+}
+@media (max-width: 1100px) {
+  .contents {
+    margin-left: auto;
+  }
+  .bar .talk {
+    margin-left: 0;
+  }
+  .indexPanel {
+    right: 3%;
+  }
+}
+@media (max-width: 900px) {
+  .lanes,
+  .shared {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .branches {
+    display: none;
+  }
+  .lanes {
+    border-left: 1px solid #5386dc66;
+    padding-left: 14px;
+    margin-top: 26px;
+  }
+  .lane {
+    margin: 0;
+  }
+  .lane:before {
+    top: 28px;
+    left: -20px;
+  }
+  .laneTitle,
+  .point {
+    padding: 16px;
+  }
+  .yearRail button {
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .persona.color1 small {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+  .persona.color0 small {
+    left: 0;
+    transform: none;
+  }
+}
+@media (max-width: 740px) {
+  .contents {
+    padding: 8px;
+  }
+  .contents span {
+    display: none;
+  }
+  .indexPanel {
+    grid-template-columns: 1fr 1fr;
+    padding: 10px;
+    font-size: 12px;
+  }
+  .indexPanel a {
+    padding: 14px 8px;
+    gap: 6px;
+  }
+  .indexPanel small {
+    display: none;
+  }
+  .yearRail {
+    gap: 0;
+    padding: 3px;
+  }
+  .yearRail button {
+    font-size: 11px;
+  }
+  .yearRail svg {
+    width: 16px;
+  }
+  .hub small {
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    display: block;
+  }
+  .hub small svg {
+    display: none;
+  }
+  .hub button {
+    padding: 5px;
+  }
+  .hub h3 {
+    font-size: 18px;
+  }
+  .persona small {
+    font-size: 11px;
+    padding: 9px;
+  }
+  .persona.color2 small {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+}

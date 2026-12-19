@@ -1,6 +1,6 @@
 import { ArrowRight, ArrowUpRight, Mouse, Orbit } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import { roles, tracks, bio, approach } from "./content";
+import { roles, roleDetails, bio, approach } from "./content";
 import { icons } from "./Journey";
 import type { ReactNode } from "react";
 function Orbits({ front = false }: { front?: boolean }) {
@@ -59,7 +59,7 @@ export default function Hero({
   select,
   children,
 }: {
-  select: (n: number[]) => void;
+  select: (n: number) => void;
   children: ReactNode;
 }) {
   const reduced = useReducedMotion();
@@ -125,13 +125,16 @@ export default function Hero({
                 transition={{ delay: 0.14 * i + 0.2, duration: 0.65 }}
                 className={"persona color" + i}
                 href={"#path-" + i}
-                onClick={() => select([i, tracks[i].length - 1])}
+                onClick={() => select(i)}
+                aria-label={r}
+                aria-describedby={"description-" + i}
               >
                 <img src={`/art/roles${i}.webp`} alt="" />
                 <span>
                   <Icon />
                   {r}
                 </span>
+                <small id={"description-" + i}>{roleDetails[i]}</small>
               </motion.a>
             );
           })}
@@ -144,7 +147,7 @@ export default function Hero({
     </section>
   );
 }
-export function About() {
+export function About({ select }: { select: (i: number) => void }) {
   return (
     <section id="About" className="wrap block">
       <div className="story">
@@ -166,7 +169,7 @@ export function About() {
             {roles.map((r, i) => {
               const Icon = icons[i];
               return (
-                <a key={r} className={"color" + i} href={"#path-" + i}>
+                <a onClick={() => select(i)} key={r} className={"color" + i} href={"#path-" + i}>
                   <Icon size={18} />
                   {r}
                 </a>

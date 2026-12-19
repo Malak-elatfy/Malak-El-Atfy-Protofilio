@@ -274,7 +274,7 @@ export const links = [
 export const timeline = [
   {
     year: 2020,
-    stage: "Timeline start",
+    stage: "Starting Point",
     skills: "",
     projects: [],
     experience: "",
@@ -554,3 +554,76 @@ export const bio = [
   "Today I study AI and Data Science at Horus University Egypt. My work moves between intelligent software, connected hardware and research — from visualizing exoplanets with NASA data to designing a wearable that can send alerts without Wi-Fi.",
   "As a founder and business development lead at Rally-HUE, I work with others to ask a different set of questions. Who needs this? What would it cost? What should we test next?",
 ];
+
+export const roleDetails = [
+  "I build AI simulations, research agents and retrieval systems.",
+  "I connect sensors, microcontrollers and offline networks in wearable devices.",
+  "I turn ideas into product designs and test their business assumptions.",
+];
+export const trackNames = ["AI Engineering", "Embedded Systems", "Entrepreneurship"];
+// Each lane references the source records, not the general skill roadmap.
+export type YearPoint = { project: number } | { award: number } | { experience: [number, number] };
+type Chapter = {
+  line: string;
+  lanes: [YearPoint[], YearPoint[], YearPoint[]];
+  shared: YearPoint[];
+};
+export const chapters: Record<number, Chapter> = {
+  2020: { line: "Every build starts with a question.", lanes: [[], [], []], shared: [] },
+  2021: { line: "Curiosity found its first stage.", lanes: [[], [], []], shared: [{ award: 0 }] },
+  2022: {
+    line: "From a first win to a national stage.",
+    lanes: [[], [], [{ award: 0 }]],
+    shared: [{ award: 1 }, { award: 2 }, { experience: [2, 10] }],
+  },
+  2023: {
+    line: "An idea for cleaner air became connected hardware.",
+    lanes: [[], [{ project: 4 }], []],
+    shared: [{ award: 0 }, { experience: [1, 5] }],
+  },
+  2024: {
+    line: "Robots navigated mazes. I started exploring deep learning.",
+    lanes: [
+      [{ experience: [2, 8] }],
+      [{ award: 0 }, { project: 4 }, { award: 1 }, { award: 2 }, { experience: [2, 9] }],
+      [],
+    ],
+    shared: [{ experience: [1, 3] }, { experience: [1, 4] }],
+  },
+  2025: {
+    line: "From robot mazes to the search for exoplanets.",
+    lanes: [
+      [{ project: 3 }, { award: 0 }, { experience: [0, 3] }],
+      [],
+      [{ award: 1 }, { experience: [2, 7] }],
+    ],
+    shared: [{ award: 2 }, { experience: [1, 2] }],
+  },
+  2026: {
+    line: "Research met real-world needs, from lake data to safety wearables.",
+    lanes: [
+      [
+        { project: 2 },
+        { project: 5 },
+        { project: 1 },
+        { experience: [0, 0] },
+        { experience: [0, 1] },
+        { experience: [0, 2] },
+        { experience: [2, 5] },
+      ],
+      [{ project: 0 }, { experience: [1, 0] }],
+      [
+        { project: 1 },
+        { project: 0 },
+        { award: 0 },
+        { award: 1 },
+        { award: 2 },
+        { experience: [1, 1] },
+        { experience: [2, 6] },
+        { experience: [2, 4] },
+        { experience: [2, 3] },
+      ],
+    ],
+    shared: [{ experience: [2, 0] }, { experience: [2, 1] }, { experience: [2, 2] }],
+  },
+};

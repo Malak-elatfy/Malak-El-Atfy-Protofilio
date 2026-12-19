@@ -5,7 +5,14 @@ import {
   Github,
   Linkedin,
   Mail,
-  Menu,
+  LayoutGrid,
+  Home,
+  UserRound,
+  Route,
+  Boxes,
+  Rocket,
+  BrainCircuit,
+  Briefcase,
   X,
   Trophy,
   MapPin,
@@ -51,7 +58,7 @@ function Heading({ id, title }: { id: number; title: string }) {
 export default function App() {
   const [menu, setMenu] = useState(false),
     [active, setActive] = useState(0),
-    [node, setNode] = useState([0, 6]),
+    [track, setTrack] = useState<number | null>(null),
     [project, setProject] = useState(0),
     [skill, setSkill] = useState(0),
     [tab, setTab] = useState(0),
@@ -93,6 +100,7 @@ export default function App() {
     };
   }, []);
   const s = skills[skill];
+  const pageIcons = [Home, UserRound, Route, Boxes, Rocket, BrainCircuit, Trophy, Briefcase, Mail];
   const item = (title: string, i: number) => (
     <a
       key={title}
@@ -133,7 +141,35 @@ export default function App() {
             </svg>
             Malak El-Atfy
           </a>
-          <nav className={menu ? "shown" : ""}>{nav.slice(0, -1).map(item)}</nav>
+          <nav aria-label="Quick links">{nav.slice(0, 5).map(item)}</nav>
+          <button
+            className="contents"
+            aria-label="Table of contents"
+            aria-expanded={menu}
+            onClick={() => setMenu(!menu)}
+          >
+            {menu ? <X /> : <LayoutGrid />}
+            <span>Index</span>
+          </button>
+          {menu && (
+            <nav className="indexPanel" aria-label="Table of contents">
+              {nav.map((name, i) => {
+                const Icon = pageIcons[i];
+                return (
+                  <a
+                    key={name}
+                    href={"#" + name}
+                    aria-current={active === i ? "location" : undefined}
+                    onClick={() => setMenu(false)}
+                  >
+                    <Icon />
+                    <span>{name}</span>
+                    <small>0{i + 1}</small>
+                  </a>
+                );
+              })}
+            </nav>
+          )}
           <a
             className="talk"
             href="#Contact"
@@ -142,28 +178,24 @@ export default function App() {
           >
             Connect With Me <ArrowUpRight size={17} />
           </a>
-          <button
-            className="hamb"
-            aria-label="Toggle navigation"
-            aria-expanded={menu}
-            onClick={() => setMenu(!menu)}
-          >
-            {menu ? <X /> : <Menu />}
-          </button>
         </div>
       </header>
       <main onClick={() => setMenu(false)}>
-        <Hero select={setNode}>
+        <Hero select={setTrack}>
           <Socials />
         </Hero>
-        <About />
+        <About select={setTrack} />
         <section id="Journey" className="wrap block">
           <Heading id={2} title="Career Pipeline" />
           <p>
-            Engineering intelligent systems, connecting hardware to the real world, and transforming
-            ideas into meaningful products.
+            Choose a year to trace all three tracks. Select a track to explore its full skill path.
           </p>
-          <Journey open={open} node={node} select={setNode} show={show} />
+          <Journey
+            open={open}
+            focus={track}
+            select={(i) => setTrack(track === i ? null : i)}
+            show={show}
+          />
         </section>
         <section id="Projects" className="wrap block">
           <Heading id={3} title="Project Vault" />

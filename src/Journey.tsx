@@ -1,4 +1,26 @@
 import { useState } from "react";
+import {
+  Flag,
+  Award,
+  Trophy,
+  Wind,
+  Bot,
+  Orbit,
+  Rocket as Launch,
+  GraduationCap,
+  BriefcaseBusiness,
+  CodeXml,
+  Satellite,
+  Waves,
+  Watch,
+  Sparkles,
+  FlaskConical,
+  CircleDashed,
+  ChevronLeft,
+  ChevronRight,
+  Network,
+} from "lucide-react";
+import { chapters, experience, trackNames, type YearPoint } from "./content";
 import { ArrowUpRight, BrainCircuit, Cpu, Rocket } from "lucide-react";
 import { projects, tracks, timeline, links } from "./content";
 import { Art } from "./Projects";
@@ -39,89 +61,173 @@ export function Milestone({
     </div>
   );
 }
+const yearIcons = [Flag, Award, Trophy, Wind, Bot, Orbit, Launch];
+const projectIcons = [Watch, Sparkles, Waves, Satellite, Wind, FlaskConical];
 export default function Journey({
   open,
-  node,
+  focus,
   select,
   show,
 }: {
   open: (i: number) => void;
-  node: number[];
-  select: (n: number[]) => void;
+  focus: number | null;
+  select: (i: number) => void;
   show: (y: number, i: number) => void;
 }) {
-  const [year, setYear] = useState(6);
-  const y = timeline[year];
-  const [track, step] = node,
-    related = links[track][step],
-    p = projects[related];
+  const [year, setYear] = useState(timeline.length - 1);
+  const y = timeline[year],
+    chapter = chapters[y.year],
+    YearIcon = yearIcons[year];
+  function point(item: YearPoint) {
+    if ("project" in item) {
+      const i = item.project,
+        p = projects[i],
+        Icon = projectIcons[i] ?? CodeXml;
+      return (
+        <button className="point" key={"p" + i} onClick={() => open(i)}>
+          <Icon />
+          <span>
+            {p.name}
+            <small>
+              {p.description} · {p.technologies.join(" / ")}
+            </small>
+          </span>
+          <ArrowUpRight />
+        </button>
+      );
+    }
+    if ("award" in item) {
+      const i = item.award,
+        m = y.milestones[i];
+      return (
+        <button className="point" key={"a" + i} onClick={() => show(year, i)}>
+          <Trophy />
+          <span>
+            {m.title}
+            <small>{m.category}</small>
+          </span>
+          <ArrowUpRight />
+        </button>
+      );
+    }
+    const [group, i] = item.experience,
+      [date, org, role, detail] = experience[group][i],
+      Icon = group === 2 ? GraduationCap : BriefcaseBusiness;
+    return (
+      <details key={"e" + group + i}>
+        <summary className="point">
+          <Icon />
+          <span>
+            {org}
+            <small>{role}</small>
+          </span>
+          <ChevronRight />
+        </summary>
+        <p>
+          {date}
+          {detail && ` · ${detail}`}
+        </p>
+      </details>
+    );
+  }
   return (
-    <>
-      <div className="years">
-        {timeline.map(({ year: date }, i) => (
-          <button key={i} aria-pressed={year === i} onClick={() => setYear(i)}>
-            {date}
-          </button>
-        ))}
-      </div>
-      <div className="events" key={year}>
-        <div>
-          <strong>{y.year}</strong>
-          <h4>{y.stage}</h4>
-        </div>
-        <div>
-          {!y.milestones.length && <p>The first documented competition result is from 2021.</p>}
-          {y.milestones.map(({ title }, i) => (
-            <button key={title} onClick={() => show(year, i)}>
-              {title} <ArrowUpRight size={16} />
-            </button>
-          ))}
-          <div className="yearprojects">
-            {y.projects.map((id) => (
-              <button key={id} onClick={() => open(id)}>
-                {projects[id].name} <ArrowUpRight size={14} />
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-      <div className="paths">
-        {tracks.map((list, i) => {
-          const Icon = icons[i];
+    <div className="atlas">
+      <div className="yearRail" aria-label="Career years">
+        {timeline.map(({ year: date, stage }, i) => {
+          const Icon = yearIcons[i];
           return (
-            <div id={"path-" + i} className={"track color" + i} key={i}>
-              <h3>
-                <Icon />
-                {["AI Engineering", "Embedded Systems", "Entrepreneurship"][i]}
-              </h3>
-              {list.map((name, k) => (
-                <button
-                  key={name}
-                  className={links[i][k] === related ? "linked" : ""}
-                  onClick={() => {
-                    select([i, k]);
-                    if (window.matchMedia("(max-width:740px)").matches) open(links[i][k]);
-                  }}
-                  aria-pressed={track === i && step === k}
-                >
-                  {name}
-                </button>
-              ))}
-            </div>
+            <button key={date} title={stage} aria-pressed={year === i} onClick={() => setYear(i)}>
+              <Icon />
+              {date}
+            </button>
           );
         })}
       </div>
-      <div key={node.join()} className={"connection color" + track}>
-        <div>
-          <b>
-            {tracks[track][step]} / {[p.category, ...p.tags].join(" + ")}
-          </b>
-          <p>{p.technologies.join(" · ")}</p>
+      <div className="hub">
+        <button aria-label="Previous year" disabled={!year} onClick={() => setYear(year - 1)}>
+          <ChevronLeft />
+        </button>
+        <div aria-live="polite" key={year}>
+          <small>
+            <YearIcon />
+            {y.year} / {y.stage}
+          </small>
+          <h3>{chapter.line}</h3>
         </div>
-        <button onClick={() => open(related)}>
-          {p.name} <ArrowUpRight />
+        <button
+          aria-label="Next year"
+          disabled={year === timeline.length - 1}
+          onClick={() => setYear(year + 1)}
+        >
+          <ChevronRight />
         </button>
       </div>
-    </>
+      <div className="mapBody" key={year}>
+        <svg
+          className="branches"
+          viewBox="0 0 600 64"
+          preserveAspectRatio="none"
+          fill="none"
+          aria-hidden="true"
+        >
+          {[100, 300, 500].map((x, i) => (
+            <path
+              key={i}
+              className={"color" + i}
+              d={`M300 1 C300 40 ${x} 18 ${x} 64`}
+              stroke="var(--tone)"
+              opacity={chapter.lanes[i].length ? 1 : 0.25}
+              pathLength="1"
+            />
+          ))}
+        </svg>
+        <div className="lanes">
+          {chapter.lanes.map((items, i) => {
+            const Icon = icons[i];
+            return (
+              <div
+                key={i}
+                className={`lane color${i} ${items.length ? "" : "quiet"}`}
+                data-active={focus === i}
+                id={"path-" + i}
+              >
+                <button className="laneTitle" aria-pressed={focus === i} onClick={() => select(i)}>
+                  <Icon />
+                  {trackNames[i]}
+                </button>
+                {items.length ? (
+                  items.map(point)
+                ) : (
+                  <p>
+                    <CircleDashed size={18} />
+                    {year === 0 ? "Starting Point" : "No documented activity in " + y.year}
+                  </p>
+                )}
+                {focus === i && (
+                  <details className="roadmap" open={items.length > 0}>
+                    <summary>Skill path · All years</summary>
+                    {tracks[i].map((step, k) => (
+                      <button key={step} onClick={() => open(links[i][k])}>
+                        {step}
+                        <ArrowUpRight size={14} />
+                      </button>
+                    ))}
+                  </details>
+                )}
+              </div>
+            );
+          })}
+        </div>
+        {chapter.shared.length > 0 && (
+          <div className="shared">
+            <h4>
+              <Network size={18} />
+              Across disciplines · {y.year}
+            </h4>
+            {chapter.shared.map(point)}
+          </div>
+        )}
+      </div>
+    </div>
   );
 }
