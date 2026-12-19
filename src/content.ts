@@ -1,94 +1,240 @@
-export const projects = [
-  [
-    "Raqeeb",
-    "Offline-first wearable safety device",
-    "Founder & embedded developer",
-    "Wearable design",
-    "IMU · NB-IoT · GPS · LoRa mesh · NFC",
-    "When Wi-Fi is unavailable, emergency alerts still need a route. I designed separate emergency logic for children, adults and users with special needs, targeting sub-200 ms alert latency. The design includes four colorways and six attachment options.",
-    "2026",
-  ],
-  [
-    "Sanad AI / SESHAT",
-    "Arabic-first AI idea validation",
-    "Founder",
-    "Venture project",
-    "RAG · Chroma · SQLite · FastAPI · Claude API",
-    "Early-stage founders need to know what to test next. Sanad scores idea readiness and matches founders with incubators and competitions. EDA pre-screening is limited to risk flags with mandatory disclaimers.",
-    "2026",
-  ],
-  [
-    "NUN",
-    "Lake Chad water intelligence",
-    "QA, testing & data preparation",
-    "NASA Space Apps Cairo",
-    "Data QA · Time series · Forecasting",
-    "I prepared and checked 233 monthly observations across the northern and southern pools of Lake Chad (2001–2020) to support analysis of seasonal anomalies and long-term trends for a forecasting model.",
-    "2026",
-  ],
-  [
-    "Lumina-X",
-    "AI exoplanet detection",
-    "Lead game & AI developer · TESS X",
-    "Global Nominee",
-    "NASA data · AI · Simulation",
-    "I built Catch the Planet, a five-level interactive simulation that makes exoplanet detection visible using NASA data. Our team placed second locally at NASA Space Apps.",
-    "2025",
-  ],
-  [
-    "AtmosSmart",
-    "Solar air purification with live monitoring",
-    "Hardware & embedded developer",
-    "Competition build",
-    "Arduino · ESP8266 · Blynk",
-    "For Cairo, Alexandria and Damietta, I integrated MQ135, MQ2, PM2.5 and DHT11 sensors with a live dashboard, solar power and three filtration stages: pre-filter, HEPA and activated carbon. Top 8 at Ebhar Misr; also competed at BASEF.",
-    "2023–24",
-  ],
-  [
-    "Research AI Agent",
-    "Automated evidence briefs",
-    "AI & automation developer",
-    "Built",
-    "n8n · Python",
-    "To shorten literature review, I built an agent that collects, filters and summarizes medical and technical research papers into evidence-based briefs.",
-    "2026",
-  ],
-  [
-    "SmartGuide",
-    "Obstacle detection for visually impaired users",
-    "Hardware developer",
-    "Wearable design",
-    "Ultrasonic sensors · Audio alerts",
-    "I designed a wearable that uses three ultrasonic sensors and audio alerts to warn users of nearby obstacles with low latency.",
-    "",
-  ],
-  [
-    "Numerix",
-    "Desktop numerical methods suite",
-    "Software project",
-    "Implemented",
-    "Numerical analysis · Desktop UI",
-    "Convergence tables make the steps behind a solution easier to inspect. The suite implements 10+ methods including Bisection, Newton–Raphson, Gauss elimination, Jacobi and Lagrange interpolation.",
-    "2025–26",
-  ],
-  [
-    "Statistical Quality Control System",
-    "Three-level quality decisions",
-    "Software project",
-    "Implemented",
-    "Poisson modeling · Bayesian updates",
-    "The system translates statistical evidence into one of three quality decisions: pass, warning or fail.",
-    "2025–26",
-  ],
-  [
-    "Healthcare Patient Portal",
-    "A web interface for patient services",
-    "Software project",
-    "Implemented",
-    "C++ · OOP · REST API · HTML",
-    "Four core classes organize the portal logic, which a REST API connects to the HTML front end.",
-    "2025–26",
-  ],
+export type ProjectLinks = Partial<
+  Record<"demo" | "github" | "video" | "linkedin" | "documentation", string>
+>;
+export interface Project {
+  name: string;
+  year: string;
+  category: string;
+  tags: string[];
+  role: string;
+  description: string;
+  technologies: string[];
+  status: string;
+  story: string;
+  result: string;
+  cover: string;
+  links: ProjectLinks;
+}
+export const filters = [
+  "All",
+  "AI & Data",
+  "Embedded & IoT",
+  "Robotics",
+  "Software",
+  "Research",
+  "Startups",
+];
+export const projects: Project[] = [
+  {
+    name: "Raqeeb",
+    year: "2026",
+    category: "Embedded & IoT",
+    tags: ["Startups"],
+    role: "Founder & embedded developer",
+    description: "Offline-first wearable safety device",
+    technologies: ["IMU", "NB-IoT", "GPS", "LoRa mesh", "NFC"],
+    status: "Wearable design",
+    story:
+      "When Wi-Fi is unavailable, emergency alerts still need a route. I designed separate emergency logic for children, adults and users with special needs, targeting sub-200 ms alert latency. The design includes four colorways and six attachment options.",
+    result: "Five subsystems · six attachment options",
+    cover: "/art/grid0.webp",
+    links: {
+      demo: "",
+      github: "",
+      video: "",
+      linkedin: "",
+      documentation: "",
+    },
+  },
+  {
+    name: "Sanad AI / SESHAT",
+    year: "2026",
+    category: "AI & Data",
+    tags: ["Startups"],
+    role: "Founder",
+    description: "Arabic-first AI idea validation",
+    technologies: ["RAG", "Chroma", "SQLite", "FastAPI", "Claude API"],
+    status: "Venture project",
+    story:
+      "Early-stage founders need to know what to test next. Sanad scores idea readiness and matches founders with incubators and competitions. EDA pre-screening is limited to risk flags with mandatory disclaimers.",
+    result: "Top 10 student teams · DevOpsDays Cairo 2026",
+    cover: "/art/grid1.webp",
+    links: {
+      demo: "",
+      github: "",
+      video: "",
+      linkedin: "",
+      documentation: "",
+    },
+  },
+  {
+    name: "NUN",
+    year: "2026",
+    category: "AI & Data",
+    tags: ["Research"],
+    role: "QA, testing & data preparation",
+    description: "Lake Chad water intelligence",
+    technologies: ["Data QA", "Time series", "Forecasting"],
+    status: "NASA Space Apps Cairo",
+    story:
+      "I prepared and checked 233 monthly observations across the northern and southern pools of Lake Chad (2001–2020) to support analysis of seasonal anomalies and long-term trends for a forecasting model.",
+    result: "233 observations across two lake pools",
+    cover: "/art/grid2.webp",
+    links: {
+      demo: "",
+      github: "",
+      video: "",
+      linkedin: "",
+      documentation: "",
+    },
+  },
+  {
+    name: "Lumina-X",
+    year: "2025",
+    category: "AI & Data",
+    tags: ["Software"],
+    role: "Lead game & AI developer · TESS X",
+    description: "AI exoplanet detection",
+    technologies: ["NASA data", "AI", "Simulation"],
+    status: "Global Nominee",
+    story:
+      "I built Catch the Planet, a five-level interactive simulation that makes exoplanet detection visible using NASA data. Our team placed second locally at NASA Space Apps.",
+    result: "2nd locally · NASA Space Apps Global Nominee",
+    cover: "/art/grid3.webp",
+    links: {
+      demo: "",
+      github: "",
+      video: "",
+      linkedin: "",
+      documentation: "",
+    },
+  },
+  {
+    name: "AtmosSmart",
+    year: "2023–24",
+    category: "Embedded & IoT",
+    tags: [],
+    role: "Hardware & embedded developer",
+    description: "Solar air purification with live monitoring",
+    technologies: ["Arduino", "ESP8266", "Blynk"],
+    status: "Competition build",
+    story:
+      "For Cairo, Alexandria and Damietta, I integrated MQ135, MQ2, PM2.5 and DHT11 sensors with a live dashboard, solar power and three filtration stages: pre-filter, HEPA and activated carbon. Top 8 at Ebhar Misr; also competed at BASEF.",
+    result: "Top 8 nationwide · Ebhar Misr 2024",
+    cover: "/art/grid4.webp",
+    links: {
+      demo: "",
+      github: "",
+      video: "",
+      linkedin: "",
+      documentation: "",
+    },
+  },
+  {
+    name: "Research AI Agent",
+    year: "2026",
+    category: "AI & Data",
+    tags: ["Research"],
+    role: "AI & automation developer",
+    description: "Automated evidence briefs",
+    technologies: ["n8n", "Python"],
+    status: "Built",
+    story:
+      "To shorten literature review, I built an agent that collects, filters and summarizes medical and technical research papers into evidence-based briefs.",
+    result: "Automated collection, filtering and summarization",
+    cover: "/art/grid5.webp",
+    links: {
+      demo: "",
+      github: "",
+      video: "",
+      linkedin: "",
+      documentation: "",
+    },
+  },
+  {
+    name: "SmartGuide",
+    year: "",
+    category: "Embedded & IoT",
+    tags: ["Robotics"],
+    role: "Hardware developer",
+    description: "Obstacle detection for visually impaired users",
+    technologies: ["Ultrasonic sensors", "Audio alerts"],
+    status: "Wearable design",
+    story:
+      "I designed a wearable that uses three ultrasonic sensors and audio alerts to warn users of nearby obstacles with low latency.",
+    result: "Three-sensor design with audio feedback",
+    cover: "/art/grid6.webp",
+    links: {
+      demo: "",
+      github: "",
+      video: "",
+      linkedin: "",
+      documentation: "",
+    },
+  },
+  {
+    name: "Numerix",
+    year: "2025–26",
+    category: "Software",
+    tags: [],
+    role: "Software project",
+    description: "Desktop numerical methods suite",
+    technologies: ["Numerical analysis", "Desktop UI"],
+    status: "Implemented",
+    story:
+      "Convergence tables make the steps behind a solution easier to inspect. The suite implements 10+ methods including Bisection, Newton–Raphson, Gauss elimination, Jacobi and Lagrange interpolation.",
+    result: "10+ numerical methods",
+    cover: "/art/grid7.webp",
+    links: {
+      demo: "",
+      github: "",
+      video: "",
+      linkedin: "",
+      documentation: "",
+    },
+  },
+  {
+    name: "Statistical Quality Control System",
+    year: "2025–26",
+    category: "AI & Data",
+    tags: ["Software"],
+    role: "Software project",
+    description: "Three-level quality decisions",
+    technologies: ["Poisson modeling", "Bayesian updates"],
+    status: "Implemented",
+    story:
+      "The system translates statistical evidence into one of three quality decisions: pass, warning or fail.",
+    result: "Pass, warning and fail verdicts",
+    cover: "/art/grid8.webp",
+    links: {
+      demo: "",
+      github: "",
+      video: "",
+      linkedin: "",
+      documentation: "",
+    },
+  },
+  {
+    name: "Healthcare Patient Portal",
+    year: "2025–26",
+    category: "Software",
+    tags: [],
+    role: "Software project",
+    description: "A web interface for patient services",
+    technologies: ["C++", "OOP", "REST API", "HTML"],
+    status: "Implemented",
+    story:
+      "Four core classes organize the portal logic, which a REST API connects to the HTML front end.",
+    result: "Four core C++ classes",
+    cover: "",
+    links: {
+      demo: "",
+      github: "",
+      video: "",
+      linkedin: "",
+      documentation: "",
+    },
+  },
 ];
 export const tracks = [
   [
@@ -125,30 +271,130 @@ export const links = [
   [6, 4, 6, 4, 4, 4, 0, 0],
   [3, 1, 0, 1, 0, 1, 0],
 ];
-export const years = [
-  ["Journey timeline opens"],
-  ["Creative Child & Middle East Festival · 1st place"],
-  [
-    "Start Your Future / Pioneers 2030 · 1st nationwide, qualified to represent Egypt at COP27",
-    "Arab Council for the Gifted & Talented · 2nd place",
-    "BASEF · Finalist",
-  ],
-  ["BASEF · Semi-finalist", "AtmosSmart · Solar air purification and sensor integration"],
-  [
-    "RoboCupJunior Egypt · Rescue Maze, 2nd Place Champion & First Super Team",
-    "Ebhar Misr · Technology, Top 8 nationwide",
-    "BASEF · Finalist",
-  ],
-  [
-    "NASA International Space Apps · Lumina-X, 2nd local & Global Nominee",
-    "InnovEgypt · Top Achiever",
-    "UGRF, Nile University · National Finalist in Sustainable Development",
-  ],
-  [
-    "DevOpsDays Cairo · Sanad AI, Top 10 student teams",
-    "Rally Egypt Entrepreneurship Competition · National Semi-Finalist",
-    "Global Entrepreneurship Festival · Selected for the pitch stage, Nov 6–8",
-  ],
+export const timeline = [
+  {
+    year: 2020,
+    stage: "Timeline start",
+    skills: "",
+    projects: [],
+    experience: "",
+    milestones: [],
+  },
+  {
+    year: 2021,
+    stage: "First recognition",
+    skills: "Creative problem solving",
+    projects: [],
+    experience: "",
+    milestones: [
+      {
+        title: "Creative Child & Middle East Festival · 1st place",
+        category: "Winner",
+      },
+    ],
+  },
+  {
+    year: 2022,
+    stage: "National competitions",
+    skills: "Sustainable development · SDG leadership",
+    projects: [],
+    experience: "University of Missouri & Egyptian Ministry of Planning",
+    milestones: [
+      {
+        title:
+          "Start Your Future / Pioneers 2030 · 1st nationwide, qualified to represent Egypt at COP27",
+        category: "Winner",
+      },
+      {
+        title: "Arab Council for the Gifted & Talented · 2nd place",
+        category: "Runner-up",
+      },
+      {
+        title: "BASEF · Finalist",
+        category: "Finalist",
+      },
+    ],
+  },
+  {
+    year: 2023,
+    stage: "Connected hardware",
+    skills: "Solar filtration · Sensor integration",
+    projects: [4],
+    experience: "Discovery Ambassadors Team",
+    milestones: [
+      {
+        title: "BASEF · Semi-finalist",
+        category: "Semi-finalist",
+      },
+      {
+        title: "AtmosSmart · Solar air purification and sensor integration",
+        category: "Project",
+      },
+    ],
+  },
+  {
+    year: 2024,
+    stage: "Robotics & IoT",
+    skills: "Robotics · IoT dashboards · Deep learning fundamentals",
+    projects: [4],
+    experience: "NVIDIA Deep Learning Institute · Green Aura",
+    milestones: [
+      {
+        title: "RoboCupJunior Egypt · Rescue Maze, 2nd Place Champion & First Super Team",
+        category: "Robotics",
+      },
+      {
+        title: "Ebhar Misr · Technology, Top 8 nationwide",
+        category: "Technology",
+      },
+      {
+        title: "BASEF · Finalist",
+        category: "Finalist",
+      },
+    ],
+  },
+  {
+    year: 2025,
+    stage: "AI applications & university",
+    skills: "AI simulation · Game development · Innovation",
+    projects: [3],
+    experience: "Horus University Egypt · InnovEgypt",
+    milestones: [
+      {
+        title: "NASA International Space Apps · Lumina-X, 2nd local & Global Nominee",
+        category: "Global nominee",
+      },
+      {
+        title: "InnovEgypt · Top Achiever",
+        category: "Training",
+      },
+      {
+        title: "UGRF, Nile University · National Finalist in Sustainable Development",
+        category: "Finalist",
+      },
+    ],
+  },
+  {
+    year: 2026,
+    stage: "Research & venture building",
+    skills: "RAG · Time-series analysis · Agentic workflows · Business modeling",
+    projects: [0, 1, 2, 5],
+    experience: "ITIDA / TIEC · Attijariwafa Bank Egypt · Rally-HUE",
+    milestones: [
+      {
+        title: "DevOpsDays Cairo · Sanad AI, Top 10 student teams",
+        category: "Top 10",
+      },
+      {
+        title: "Rally Egypt Entrepreneurship Competition · National Semi-Finalist",
+        category: "Semi-finalist",
+      },
+      {
+        title: "Global Entrepreneurship Festival · Selected for the pitch stage, Nov 6–8",
+        category: "Pitch selection",
+      },
+    ],
+  },
 ];
 export const experience = [
   [
@@ -270,3 +516,41 @@ export const skills = [
     1,
   ],
 ] as const;
+export const socials = [
+  "https://github.com/Malak-elatfy",
+  "https://www.linkedin.com/in/malak-elatfy-168915328",
+  "mailto:malakelatfy75@gmail.com",
+];
+export const nav = [
+  "Home",
+  "About",
+  "Journey",
+  "Projects",
+  "Startups",
+  "Skills",
+  "Achievements",
+  "Experience",
+  "Contact",
+];
+export const roles = ["AI Engineer", "Embedded Systems Builder", "Startup Founder"];
+export const ventures = [
+  {
+    id: 1,
+    model:
+      "A proposed B2B2C model through universities and incubators. The platform reached the top 10 student teams at DevOpsDays Cairo 2026.",
+    flow: ["Idea intake", "Retrieval + Claude", "Readiness & matching"],
+  },
+  {
+    id: 0,
+    model:
+      "Proposed hardware sales, school packages and SaaS behavioral reports. Estimated bill of materials: 990–1,297 EGP. Retail target: 2,999 EGP, with modeled break-even around 112 units. Refined during Rally acceleration.",
+    flow: ["Motion + location", "Emergency logic", "Offline mesh alerts"],
+  },
+];
+export const undatedAward = "ICEAlex Hackathon · Top 75 of 300 teams";
+export const approach = ["Learn", "Experiment", "Engineer", "Validate", "Build", "Impact"];
+export const bio = [
+  "I started with robots. Getting a sensor to respond to a real obstacle taught me something I still bring to every project: test the idea where it needs to work.",
+  "Today I study AI and Data Science at Horus University Egypt. My work moves between intelligent software, connected hardware and research — from visualizing exoplanets with NASA data to designing a wearable that can send alerts without Wi-Fi.",
+  "As a founder and business development lead at Rally-HUE, I work with others to ask a different set of questions. Who needs this? What would it cost? What should we test next?",
+];

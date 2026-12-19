@@ -1,1 +1,14 @@
-{}
+{
+  "description": "Explore Malak El-Atfy’s AI, robotics, and startup work through an interactive portfolio featuring projects, career milestones, achievements, and contact links.",
+  "robots": {
+    "index": true
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  },
+  "title": "Malak El-Atfy — The Builder’s Universe",
+  "openGraph": {
+    "image": "/art/share.jpg"
+  }
+}

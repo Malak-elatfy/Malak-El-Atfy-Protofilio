@@ -17,6 +17,11 @@ export default defineConfig(({ mode }) => {
     build: {
       sourcemap: emitSourcemaps ? 'inline' : false,
       minify: !emitSourcemaps,
+      rolldownOptions: {
+        output: {
+          codeSplitting: { groups: [{ name: "react-runtime", test: /node_modules\/(react-dom|react|scheduler)\// }] },
+        },
+      },
     },
     plugins: [
 react(),
