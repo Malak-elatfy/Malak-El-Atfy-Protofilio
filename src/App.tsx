@@ -142,15 +142,27 @@ export default function App() {
             Malak El-Atfy
           </a>
           <nav aria-label="Quick links">{nav.slice(0, 5).map(item)}</nav>
-          <button
-            className="contents"
-            aria-label="Table of contents"
-            aria-expanded={menu}
-            onClick={() => setMenu(!menu)}
-          >
-            {menu ? <X /> : <LayoutGrid />}
-            <span>Index</span>
-          </button>
+          <div className="indexLinks">
+            <button
+              className="contents"
+              aria-label="Table of contents"
+              aria-expanded={menu}
+              onClick={() => setMenu(!menu)}
+            >
+              {menu ? <X /> : <LayoutGrid />}
+              <span>Index</span>
+            </button>
+            <a
+              className="networkLink"
+              href={socials[1]}
+              aria-label="LinkedIn"
+              title="LinkedIn"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Linkedin size={19} />
+            </a>
+          </div>
           {menu && (
             <nav className="indexPanel" aria-label="Table of contents">
               {nav.map((name, i) => {
@@ -186,10 +198,10 @@ export default function App() {
         </Hero>
         <About select={setTrack} />
         <section id="Journey" className="wrap block">
-          <Heading id={2} title="Career Pipeline" />
-          <p>
-            Choose a year to trace all three tracks. Select a track to explore its full skill path.
-          </p>
+          <div className="journeyHeading">
+            <h2>Career Pipeline</h2>
+            <p>Three Paths. One Journey.</p>
+          </div>
           <Journey
             open={open}
             focus={track}

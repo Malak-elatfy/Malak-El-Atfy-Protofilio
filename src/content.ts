@@ -31,8 +31,8 @@ export const projects: Project[] = [
     category: "Embedded & IoT",
     tags: ["Startups"],
     role: "Founder & embedded developer",
-    description: "Offline-first wearable safety device",
-    technologies: ["IMU", "NB-IoT", "GPS", "LoRa mesh", "NFC"],
+    description: "رقيب · Offline-first wearable safety device",
+    technologies: ["IMU", "NB-IoT", "GPS", "LoRa mesh", "ESP-Mesh", "NFC"],
     status: "Wearable design",
     story:
       "When Wi-Fi is unavailable, emergency alerts still need a route. I designed separate emergency logic for children, adults and users with special needs, targeting sub-200 ms alert latency. The design includes four colorways and six attachment options.",
@@ -94,7 +94,7 @@ export const projects: Project[] = [
     category: "AI & Data",
     tags: ["Software"],
     role: "Lead game & AI developer · TESS X",
-    description: "AI exoplanet detection",
+    description: "Space simulation · AI exoplanet detection",
     technologies: ["NASA data", "AI", "Simulation"],
     status: "Global Nominee",
     story:
@@ -235,6 +235,21 @@ export const projects: Project[] = [
       documentation: "",
     },
   },
+  {
+    name: "Climate Change Platform",
+    year: "2022",
+    category: "Software",
+    tags: [],
+    role: "Web development",
+    description: "A dedicated platform for climate change",
+    technologies: ["HTML", "CSS", "PHP"],
+    status: "Launched in 2022",
+    story:
+      "I built and launched a website dedicated to climate change using HTML and CSS for the interface and PHP for the server-side logic.",
+    result: "Platform launched in 2022",
+    cover: "/art/climate.webp",
+    links: { demo: "", github: "", video: "", linkedin: "", documentation: "" },
+  },
 ];
 export const tracks = [
   [
@@ -274,73 +289,85 @@ export const links = [
 export const timeline = [
   {
     year: 2020,
-    stage: "Starting Point",
-    skills: "",
+    stage: "The Initiation",
+    skills: "Scratch · Visual programming · Arduino · Embedded programming",
     projects: [],
     experience: "",
     milestones: [],
   },
   {
     year: 2021,
-    stage: "First recognition",
-    skills: "Creative problem solving",
+    stage: "First Trophies",
+    skills: "Creative problem solving · Line-following robotics",
     projects: [],
     experience: "",
     milestones: [
       {
-        title: "Creative Child & Middle East Festival · 1st place",
+        title: "Creative Child Festival · 1st place in Egypt and the Middle East",
+        category: "Winner",
+      },
+      {
+        title: "Robot Challenge Egypt · 1st place in Programming with a line-following robot",
         category: "Winner",
       },
     ],
   },
   {
     year: 2022,
-    stage: "National competitions",
-    skills: "Sustainable development · SDG leadership",
-    projects: [],
+    stage: "Sustainability Drive",
+    skills:
+      "Sustainable development · SDG leadership · Scientific research · Embedded systems · HTML / CSS · PHP",
+    projects: [10],
     experience: "University of Missouri & Egyptian Ministry of Planning",
     milestones: [
       {
-        title:
-          "Start Your Future / Pioneers 2030 · 1st nationwide, qualified to represent Egypt at COP27",
+        title: "Start Your Future / Pioneers 2030 · 1st nationwide, Best Project for SDGs",
         category: "Winner",
       },
       {
-        title: "Arab Council for the Gifted & Talented · 2nd place",
+        title: "Arab Council for the Gifted and Talented · 1st Place Runner-Up",
         category: "Runner-up",
       },
       {
-        title: "BASEF · Finalist",
-        category: "Finalist",
+        title: "ISEF to BASEF Finals · Bibliotheca Alexandrina",
+        category: "Scientific research · Embedded systems · Finalist",
+      },
+      {
+        title: "Official representation of Egypt at the UN Climate Change Conference (COP27)",
+        category: "Representation",
       },
     ],
   },
   {
     year: 2023,
-    stage: "Connected hardware",
-    skills: "Solar filtration · Sensor integration",
+    stage: "IoT & Core Scaling",
+    skills: "Solar filtration · Sensor integration · Python · IoT",
     projects: [4],
     experience: "Discovery Ambassadors Team",
     milestones: [
       {
-        title: "BASEF · Semi-finalist",
+        title: "ISEF / BASEF · National semi-finalist",
         category: "Semi-finalist",
       },
       {
         title: "AtmosSmart · Solar air purification and sensor integration",
         category: "Project",
       },
+      {
+        title: "Climathon Hackathon",
+        category: "Participant",
+      },
     ],
   },
   {
     year: 2024,
-    stage: "Robotics & IoT",
-    skills: "Robotics · IoT dashboards · Deep learning fundamentals",
+    stage: "Robotic Championship & Incubation",
+    skills: "Robotics · IoT dashboards · Deep learning fundamentals · EV3 · Assistive technology",
     projects: [4],
     experience: "NVIDIA Deep Learning Institute · Green Aura",
     milestones: [
       {
-        title: "RoboCupJunior Egypt · Rescue Maze, 2nd Place Champion & First Super Team",
+        title: "RoboCupJunior Egypt · EV3 Rescue Maze, 2nd place & First Superteam",
         category: "Robotics",
       },
       {
@@ -348,24 +375,29 @@ export const timeline = [
         category: "Technology",
       },
       {
-        title: "BASEF · Finalist",
+        title: "ISEF / BASEF Finals · Third consecutive year on the competition circuit",
         category: "Finalist",
+      },
+      {
+        title: "RoboCupJunior · Qualified for the World Finals in Germany",
+        category: "Qualification",
       },
     ],
   },
   {
     year: 2025,
-    stage: "AI applications & university",
+    stage: "Incubation & Global Nomination",
     skills: "AI simulation · Game development · Innovation",
     projects: [3],
     experience: "Horus University Egypt · InnovEgypt",
     milestones: [
       {
-        title: "NASA International Space Apps · Lumina-X, 2nd local & Global Nominee",
+        title:
+          "NASA International Space Apps Challenge · Lumina-X Space Simulation, 2nd locally & Global Nominee",
         category: "Global nominee",
       },
       {
-        title: "InnovEgypt · Top Achiever",
+        title: "InnovEgypt · TIEC / ITIDA · Top Achiever",
         category: "Training",
       },
       {
@@ -376,8 +408,9 @@ export const timeline = [
   },
   {
     year: 2026,
-    stage: "Research & venture building",
-    skills: "RAG · Time-series analysis · Agentic workflows · Business modeling",
+    stage: "Present",
+    skills:
+      "RAG · Time-series analysis · Agentic workflows · Business modeling · n8n · Full-stack development",
     projects: [0, 1, 2, 5],
     experience: "ITIDA / TIEC · Attijariwafa Bank Egypt · Rally-HUE",
     milestones: [
@@ -392,6 +425,10 @@ export const timeline = [
       {
         title: "Global Entrepreneurship Festival · Selected for the pitch stage, Nov 6–8",
         category: "Pitch selection",
+      },
+      {
+        title: "IEEE CASS Student Design Competition",
+        category: "Finalist",
       },
     ],
   },
@@ -562,68 +599,307 @@ export const roleDetails = [
 ];
 export const trackNames = ["AI Engineering", "Embedded Systems", "Entrepreneurship"];
 // Each lane references the source records, not the general skill roadmap.
-export type YearPoint = { project: number } | { award: number } | { experience: [number, number] };
+export type YearPoint =
+  | { topic: string; detail: string }
+  | { project: number }
+  | { award: number }
+  | { experience: [number, number] };
 type Chapter = {
   line: string;
   lanes: [YearPoint[], YearPoint[], YearPoint[]];
   shared: YearPoint[];
 };
 export const chapters: Record<number, Chapter> = {
-  2020: { line: "Every build starts with a question.", lanes: [[], [], []], shared: [] },
-  2021: { line: "Curiosity found its first stage.", lanes: [[], [], []], shared: [{ award: 0 }] },
-  2022: {
-    line: "From a first win to a national stage.",
-    lanes: [[], [], [{ award: 0 }]],
-    shared: [{ award: 1 }, { award: 2 }, { experience: [2, 10] }],
+  "2020": {
+    line: "From Scratch blocks to my first Arduino logic.",
+    lanes: [
+      [
+        {
+          topic: "Scratch",
+          detail: "Visual programming fundamentals and block-based logic.",
+        },
+      ],
+      [
+        {
+          topic: "Arduino",
+          detail: "First steps in hardware logic and embedded programming.",
+        },
+      ],
+      [],
+    ],
+    shared: [],
   },
-  2023: {
+  "2021": {
+    line: "A robot followed a line. My first trophies followed.",
+    lanes: [
+      [],
+      [
+        {
+          award: 1,
+        },
+      ],
+      [],
+    ],
+    shared: [
+      {
+        award: 0,
+      },
+    ],
+  },
+  "2022": {
+    line: "Climate action moved from a web platform to COP27.",
+    lanes: [
+      [
+        {
+          project: 10,
+        },
+      ],
+      [
+        {
+          award: 2,
+        },
+      ],
+      [
+        {
+          award: 0,
+        },
+      ],
+    ],
+    shared: [
+      {
+        award: 1,
+      },
+      {
+        experience: [2, 10],
+      },
+      {
+        award: 3,
+      },
+    ],
+  },
+  "2023": {
     line: "An idea for cleaner air became connected hardware.",
-    lanes: [[], [{ project: 4 }], []],
-    shared: [{ award: 0 }, { experience: [1, 5] }],
+    lanes: [
+      [
+        {
+          topic: "Python",
+          detail: "Advanced programming and core software development.",
+        },
+      ],
+      [
+        {
+          project: 4,
+        },
+        {
+          topic: "IoT systems",
+          detail: "Embedded programming and connected sensor networks.",
+        },
+      ],
+      [
+        {
+          award: 2,
+        },
+      ],
+    ],
+    shared: [
+      {
+        award: 0,
+      },
+      {
+        experience: [1, 5],
+      },
+    ],
   },
-  2024: {
+  "2024": {
     line: "Robots navigated mazes. I started exploring deep learning.",
     lanes: [
-      [{ experience: [2, 8] }],
-      [{ award: 0 }, { project: 4 }, { award: 1 }, { award: 2 }, { experience: [2, 9] }],
-      [],
+      [
+        {
+          experience: [2, 8],
+        },
+      ],
+      [
+        {
+          award: 0,
+        },
+        {
+          project: 4,
+        },
+        {
+          award: 1,
+        },
+        {
+          award: 2,
+        },
+        {
+          experience: [2, 9],
+        },
+        {
+          award: 3,
+        },
+      ],
+      [
+        {
+          topic: "Ebhar Misr incubation",
+          detail: "Two weeks developing assistive devices for people with disabilities.",
+        },
+      ],
     ],
-    shared: [{ experience: [1, 3] }, { experience: [1, 4] }],
+    shared: [
+      {
+        experience: [1, 3],
+      },
+      {
+        experience: [1, 4],
+      },
+    ],
   },
-  2025: {
+  "2025": {
     line: "From robot mazes to the search for exoplanets.",
     lanes: [
-      [{ project: 3 }, { award: 0 }, { experience: [0, 3] }],
+      [
+        {
+          project: 3,
+        },
+        {
+          award: 0,
+        },
+        {
+          experience: [0, 3],
+        },
+      ],
       [],
-      [{ award: 1 }, { experience: [2, 7] }],
+      [
+        {
+          award: 1,
+        },
+        {
+          experience: [2, 7],
+        },
+      ],
     ],
-    shared: [{ award: 2 }, { experience: [1, 2] }],
+    shared: [
+      {
+        award: 2,
+      },
+      {
+        experience: [1, 2],
+      },
+    ],
   },
-  2026: {
+  "2026": {
     line: "Research met real-world needs, from lake data to safety wearables.",
     lanes: [
       [
-        { project: 2 },
-        { project: 5 },
-        { project: 1 },
-        { experience: [0, 0] },
-        { experience: [0, 1] },
-        { experience: [0, 2] },
-        { experience: [2, 5] },
+        {
+          topic: "Agentic AI & ML research",
+          detail: "Engineering n8n workflows and researching and developing AI/ML models.",
+        },
+        {
+          project: 2,
+        },
+        {
+          project: 5,
+        },
+        {
+          project: 1,
+        },
+        {
+          experience: [0, 0],
+        },
+        {
+          experience: [0, 1],
+        },
+        {
+          experience: [0, 2],
+        },
+        {
+          experience: [2, 5],
+        },
       ],
-      [{ project: 0 }, { experience: [1, 0] }],
       [
-        { project: 1 },
-        { project: 0 },
-        { award: 0 },
-        { award: 1 },
-        { award: 2 },
-        { experience: [1, 1] },
-        { experience: [2, 6] },
-        { experience: [2, 4] },
-        { experience: [2, 3] },
+        {
+          project: 0,
+        },
+        {
+          experience: [1, 0],
+        },
+        {
+          award: 3,
+        },
+      ],
+      [
+        {
+          project: 1,
+        },
+        {
+          project: 0,
+        },
+        {
+          award: 0,
+        },
+        {
+          award: 1,
+        },
+        {
+          award: 2,
+        },
+        {
+          experience: [1, 1],
+        },
+        {
+          experience: [2, 6],
+        },
+        {
+          experience: [2, 4],
+        },
+        {
+          experience: [2, 3],
+        },
       ],
     ],
-    shared: [{ experience: [2, 0] }, { experience: [2, 1] }, { experience: [2, 2] }],
+    shared: [
+      {
+        topic: "Advanced full-stack development",
+        detail: "Enterprise automation integrations.",
+      },
+      {
+        experience: [2, 0],
+      },
+      {
+        experience: [2, 1],
+      },
+      {
+        experience: [2, 2],
+      },
+    ],
   },
+};
+export const photos: Record<number, [string, string][]> = {
+  "2020": [["/journey/initiation-2020.webp", "Initiation Certificate 2020"]],
+  "2021": [
+    ["/journey/rc-egypt-2021.webp", "RC Egypt 2021 \u2014 Robot Challenge National Championship"],
+  ],
+  "2022": [
+    ["/journey/tv-interview-2022.webp", "TV Interview \u2014 Egyptian National Channel 2022"],
+    ["/journey/missouri.webp", "University of Missouri & SDGs Certificate"],
+  ],
+  "2023": [["/journey/solar-purifier-2024.webp", "Solar Purifier ISEF Project Display Board"]],
+  "2024": [
+    [
+      "/journey/rcj-trophies-2024.webp",
+      "RoboCup Egypt 2024 \u2014 First SuperTeam & Second Place Trophies",
+    ],
+    ["/journey/rcj-second.webp", "RoboCupJunior Egypt 2024 \u2014 Second Place Certificate"],
+    ["/journey/basef-2024.webp", "BASEF 2024 Finals"],
+    ["/journey/pitch-2024.webp", "Ebhar Misr Incubation \u2014 Project Pitch"],
+  ],
+  "2025": [
+    ["/journey/nasa-2025-photo.webp", "NASA Space Apps Challenge \u2014 Global Nomination"],
+    ["/journey/ugrf.webp", "UGRF Finalist Certificate \u2014 Nile University"],
+  ],
+  "2026": [
+    ["/journey/rally-egypt-2026.webp", "Rally Egypt 2026 \u2014 Entrepreneurship Competition"],
+    ["/journey/image.webp", "Rally Acceleration Program \u2014 Certificate of Completion"],
+  ],
 };

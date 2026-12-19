@@ -129,7 +129,7 @@ export default function Hero({
                 aria-label={r}
                 aria-describedby={"description-" + i}
               >
-                <img src={`/art/roles${i}.webp`} alt="" />
+                <img src={`/art/persona${i}.webp`} alt="" />
                 <span>
                   <Icon />
                   {r}
