@@ -54,7 +54,13 @@ export function Resources({ links, demoLabel }: { links: ProjectLinks; demoLabel
 }
 export function Art({ project }: { project: Project }) {
   return project.cover ? (
-    <img loading="lazy" className="projectart" src={project.cover} alt="" />
+    <img
+      loading="lazy"
+      className="projectart"
+      data-uploaded={project.uploaded}
+      src={project.cover}
+      alt=""
+    />
   ) : (
     <div className="medical">
       <Activity size={80} />
@@ -106,13 +112,6 @@ export function Lab() {
 }
 function styleFor(p: Project) {
   return { "--accent": p.accent } as CSSProperties;
-}
-function Cover({ p }: { p: Project }) {
-  return p.feature?.cover ? (
-    <img className="projectart" alt="" src={p.feature.cover} loading="lazy" />
-  ) : (
-    <Art project={p} />
-  );
 }
 function Quest({ p }: { p: Project }) {
   const [step, choose] = useState(0),
@@ -222,8 +221,24 @@ export function CaseStudy({ project: p, close }: { project: Project; close: () =
           <b>{title}</b>
         </div>
       )}
-      <div className="studyBanner">
-        <Cover p={p} />
+      <div className="studyBanner" data-uploaded={p.uploaded}>
+        {p.uploaded ? (
+          <a
+            className="heroVisual"
+            href={p.cover}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`View ${p.name} full image in a new tab`}
+          >
+            <img src={p.cover} alt="" aria-hidden="true" />
+            <img src={p.cover} alt={`${p.name} · Project visual`} />
+            <span>
+              View full image <ArrowUpRight size={16} />
+            </span>
+          </a>
+        ) : (
+          <Art project={p} />
+        )}
         <div>
           <ProjectSignature project={p} />
           <small>{[p.year, p.category, ...p.tags].filter(Boolean).join(" / ")}</small>
@@ -232,13 +247,6 @@ export function CaseStudy({ project: p, close }: { project: Project; close: () =
         </div>
       </div>
       <div className="studyBody">
-        {p.feature && (
-          <small className="illustrationNote">
-            {p.signature === "shield"
-              ? "Concept illustration · Not a hardware photograph"
-              : "Portfolio illustration · Not a product screenshot"}
-          </small>
-        )}
         {p.alias && <p className="projectAlias">{p.alias}</p>}
         <Resources
           links={p.links}
@@ -285,14 +293,6 @@ export function CaseStudy({ project: p, close }: { project: Project; close: () =
             {p.result}
           </div>
         )}
-        {p.media && (
-          <a href={p.media} className="studyMedia" target="_blank" rel="noopener noreferrer">
-            <img loading="lazy" src={p.media} alt={p.name + " · Project visual"} />
-            <span>
-              View full image <ArrowUpRight size={16} />
-            </span>
-          </a>
-        )}
         <button className="return" onClick={close}>
           <ArrowLeft size={18} />
           Back to gallery
@@ -334,7 +334,7 @@ export default function Vault({
           open(id);
         }}
       >
-        <Cover p={p} />
+        <Art project={p} />
         <span className="dust" />
         <span className="artifactTop">
           <ProjectSignature project={p} />

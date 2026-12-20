@@ -3,10 +3,10 @@ export type ProjectLinks = Partial<
 >;
 export interface Project {
   alias?: string;
-  media?: string;
+  uploaded?: boolean;
   signature: string;
   accent: string;
-  feature?: { rank: number; title: string; cover?: string };
+  feature?: { rank: number; title: string };
   study?: [string, string][];
 
   name: string;
@@ -69,7 +69,8 @@ export const projects: Project[] = [
     story:
       "When Wi-Fi is unavailable, emergency alerts still need a route. I designed separate emergency logic for children, adults and users with special needs, targeting sub-200 ms alert latency. The design includes four colorways and six attachment options.",
     result: "Five subsystems · six attachment options",
-    cover: "/art/grid0.webp",
+    cover: "/projects/raqeeb.webp",
+    uploaded: true,
     links: {
       demo: "https://drive.google.com/drive/folders/136UVCEtT87zR67xoZiUdN3hvd_cGWNpA?usp=drive_link",
       github: "",
@@ -78,7 +79,6 @@ export const projects: Project[] = [
       documentation: "",
     },
     alias: "Raqeeb (رقيب) Smart Tracker",
-    media: "/projects/raqeeb.webp",
   },
   {
     signature: "radar",
@@ -86,7 +86,6 @@ export const projects: Project[] = [
     feature: {
       rank: 1,
       title: "SESHAT",
-      cover: "/art/venture.webp",
     },
     study: [
       [
@@ -135,7 +134,8 @@ export const projects: Project[] = [
     story:
       "Early-stage founders need to know what to test next. Sanad scores idea readiness and matches founders with incubators and competitions. EDA pre-screening is limited to risk flags with mandatory disclaimers.",
     result: "Top 10 student teams · DevOpsDays Cairo 2026",
-    cover: "/art/grid1.webp",
+    cover: "/projects/seshat.webp",
+    uploaded: true,
     links: {
       demo: "",
       github: "https://github.com/Malak-elatfy/SESHAT",
@@ -143,7 +143,6 @@ export const projects: Project[] = [
       linkedin: "",
       documentation: "",
     },
-    media: "/projects/seshat.webp",
   },
   {
     signature: "ripple",
@@ -159,7 +158,8 @@ export const projects: Project[] = [
     story:
       "I prepared and checked 233 monthly observations across the northern and southern pools of Lake Chad (2001–2020) to support analysis of seasonal anomalies and long-term trends for a forecasting model.",
     result: "233 observations across two lake pools",
-    cover: "/art/grid2.webp",
+    cover: "/projects/nun.webp",
+    uploaded: true,
     links: {
       demo: "https://lnkd.in/evspatMJ",
       github: "",
@@ -167,7 +167,6 @@ export const projects: Project[] = [
       linkedin: "",
       documentation: "",
     },
-    media: "/projects/nun.webp",
   },
   {
     signature: "prism",
@@ -183,7 +182,8 @@ export const projects: Project[] = [
     story:
       "I built Catch the Planet, a five-level interactive simulation that makes exoplanet detection visible using NASA data. Our team placed second locally at NASA Space Apps.",
     result: "2nd locally · NASA Space Apps Global Nominee",
-    cover: "/art/grid3.webp",
+    cover: "/projects/lumina.webp",
+    uploaded: true,
     links: {
       demo: "",
       github: "",
@@ -191,7 +191,6 @@ export const projects: Project[] = [
       linkedin: "",
       documentation: "",
     },
-    media: "/projects/lumina.webp",
   },
   {
     signature: "wind",
@@ -207,7 +206,8 @@ export const projects: Project[] = [
     story:
       "For Cairo, Alexandria and Damietta, I integrated MQ135, MQ2, PM2.5 and DHT11 sensors with a live dashboard, solar power and three filtration stages: pre-filter, HEPA and activated carbon. Top 8 at Ebhar Misr; also competed at BASEF.",
     result: "Top 8 nationwide · Ebhar Misr 2024",
-    cover: "/art/grid4.webp",
+    cover: "/projects/purifier.webp",
+    uploaded: true,
     links: {
       demo: "https://drive.google.com/drive/folders/18E8mT4hK9TToNvVljT0XIJHCCvgqFxNM?usp=drive_link",
       github: "",
@@ -216,7 +216,6 @@ export const projects: Project[] = [
       documentation: "",
     },
     alias: "Solar-Powered Air Purifier with IoT",
-    media: "/projects/purifier.webp",
   },
   {
     signature: "agent",
@@ -280,7 +279,8 @@ export const projects: Project[] = [
     story:
       "Convergence tables make the steps behind a solution easier to inspect. The suite implements 10+ methods including Bisection, Newton–Raphson, Gauss elimination, Jacobi and Lagrange interpolation.",
     result: "10+ numerical methods",
-    cover: "/art/grid7.webp",
+    cover: "/projects/numerix.webp",
+    uploaded: true,
     links: {
       demo: "",
       github: "https://github.com/Malak-elatfy/Numerical-Methods-Algorithms",
@@ -289,7 +289,6 @@ export const projects: Project[] = [
       documentation: "",
     },
     alias: "Numerical Methods Pro",
-    media: "/projects/numerix.webp",
   },
   {
     signature: "sigma",
@@ -305,7 +304,8 @@ export const projects: Project[] = [
     story:
       "The system translates statistical evidence into one of three quality decisions: pass, warning or fail.",
     result: "Pass, warning and fail verdicts",
-    cover: "/art/grid8.webp",
+    cover: "/projects/sqc.webp",
+    uploaded: true,
     links: {
       demo: "https://drive.google.com/drive/folders/1kyQCsDvJAAMGpDZHYt1x-aQ6hIydeouO?usp=drive_link",
       github: "https://github.com/Malak-elatfy/Statistical-Quality-Control-GUI",
@@ -314,7 +314,6 @@ export const projects: Project[] = [
       documentation: "",
     },
     alias: "Statistical Quality Control (SQC) System",
-    media: "/projects/sqc.webp",
   },
   {
     signature: "pulse",
@@ -330,7 +329,8 @@ export const projects: Project[] = [
     story:
       "Four core classes organize the portal logic, which a REST API connects to the HTML front end.",
     result: "Four core C++ classes",
-    cover: "",
+    cover: "/projects/health.webp",
+    uploaded: true,
     links: {
       demo: "",
       github: "https://github.com/Malak-elatfy/Digital-Healthcare-Patient-Portal",
@@ -339,7 +339,6 @@ export const projects: Project[] = [
       documentation: "",
     },
     alias: "Digital Healthcare Patient Portal",
-    media: "/projects/health.webp",
   },
   {
     signature: "earth",
@@ -370,7 +369,6 @@ export const projects: Project[] = [
     feature: {
       rank: 2,
       title: "FIKR",
-      cover: "/art/quest.webp",
     },
     study: [
       [
@@ -394,11 +392,11 @@ export const projects: Project[] = [
     story:
       "Our team worked on FIKR, a learning platform that uses game mechanics to teach financial literacy. We reached the top four teams in FinYology’s FinTech Got Talent.",
     result: "FinYology · Top 4 teams",
-    cover: "/art/fikr.webp",
+    cover: "/projects/fikr.webp",
+    uploaded: true,
     links: {
       demo: "https://fikr-hue.vercel.app/",
     },
-    media: "/projects/fikr.webp",
   },
   {
     signature: "logic",
@@ -483,6 +481,7 @@ export const projects: Project[] = [
     status: "Project",
     year: "",
     cover: "/projects/home.webp",
+    uploaded: true,
   },
   {
     name: "IoT Agricultural Plant Monitoring System",
@@ -633,6 +632,7 @@ export const projects: Project[] = [
     status: "Source available",
     year: "",
     cover: "/projects/process.webp",
+    uploaded: true,
   },
   {
     name: "University Course Enrollment System",
@@ -651,6 +651,7 @@ export const projects: Project[] = [
     status: "Source available",
     year: "",
     cover: "/projects/enrollment.webp",
+    uploaded: true,
   },
 ];
 export const tracks = [

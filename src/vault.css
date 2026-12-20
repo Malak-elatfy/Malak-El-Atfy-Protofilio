@@ -781,7 +781,7 @@ dialog.projectDialog[open] {
 .quest {
   background:
     linear-gradient(130deg, #291758f0, #150b36df),
-    url("/art/quest.webp") center/cover;
+    url("/projects/fikr.webp") center/cover;
 }
 .questHead b,
 .questWin {
@@ -988,12 +988,6 @@ dialog.projectDialog[open] {
     scale: 1;
   }
 }
-.illustrationNote {
-  display: block;
-  color: #afbcda;
-  font-size: 12px;
-  padding: 0 0 13px;
-}
 .engine {
   display: grid;
   grid-template-columns: 1fr 1.65fr 1fr;
@@ -1038,32 +1032,6 @@ dialog.projectDialog[open] {
 .studyBody .resources a:hover {
   color: var(--accent);
   border-color: currentColor;
-}
-.studyMedia {
-  display: block;
-  position: relative;
-  margin: 24px 0;
-  border-radius: 16px;
-  overflow: hidden;
-  background: #04071a;
-  border: 1px solid var(--line);
-}
-.studyMedia img {
-  width: 100%;
-  max-height: 460px;
-  object-fit: contain;
-}
-.studyMedia span {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  justify-content: center;
-  font-size: 14px;
-  padding: 14px;
-  color: var(--accent);
-}
-.studyMedia:hover {
-  border-color: var(--accent);
 }
 .sig-heart svg {
   animation-name: heartbeat;
@@ -1111,4 +1079,173 @@ dialog.projectDialog[open] {
 .sig-enrollment svg {
   animation-name: compute;
   animation-duration: 3.5s;
+}
+/* Grade the project art without changing the full-resolution originals. */
+.projectart[data-uploaded],
+.heroVisual img:last-of-type {
+  filter: contrast(1.08) saturate(1.14) brightness(0.97);
+}
+.artifact:has(> [data-uploaded])::after,
+.heroVisual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 52% 42%, transparent 40%, #03061c70 98%),
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--accent) 14%, transparent),
+      transparent 50%,
+      #10254a35
+    );
+}
+.artifact:has(> [data-uploaded])::after {
+  z-index: -2;
+}
+.archive .artifact > .projectart[data-uploaded] {
+  height: 77%;
+  object-position: 50% 36%;
+}
+.archive .artifact:has(> [data-uploaded]):before {
+  background: linear-gradient(
+    180deg,
+    #02071fcb,
+    transparent 31%,
+    #090c2060 43%,
+    #06091df7 63%,
+    #06091d 80%
+  );
+}
+.archive .ripple > .projectart {
+  object-position: center 29%;
+}
+.highlights .radar > .projectart {
+  height: 81%;
+  object-position: 50% center;
+  filter: brightness(1.36) saturate(1.27);
+}
+.highlights .radar:before {
+  background:
+    linear-gradient(0deg, #06091d 17%, #06091de0 24%, transparent 46%),
+    linear-gradient(135deg, #34235355, transparent 60%);
+}
+.highlights .crystal > .projectart {
+  width: 80%;
+  left: auto;
+  right: 0;
+  object-position: 50% 0;
+  mask-image: linear-gradient(90deg, transparent, #000 38%);
+}
+.highlights .artifact.shield:before,
+.highlights .artifact.crystal:before {
+  background:
+    linear-gradient(90deg, #060b23 0%, #060b23b8 35%, transparent 72%),
+    linear-gradient(0deg, #05081df7, transparent 48%),
+    linear-gradient(180deg, #060a2359, transparent 27%);
+}
+.studyBanner[data-uploaded] {
+  display: block;
+  padding: 0;
+  overflow: hidden;
+}
+.studyBanner[data-uploaded]::before {
+  display: none;
+}
+.heroVisual {
+  display: grid;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  place-items: center;
+  height: clamp(240px, 42vh, 440px);
+  background: #080d20;
+}
+.heroVisual img:first-child {
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  filter: blur(24px) brightness(0.52) saturate(1.4);
+  scale: 1.15;
+  z-index: -1;
+}
+.heroVisual img:last-of-type {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  animation: heroSettle 1.6s ease-out both;
+}
+.heroVisual::after {
+  background:
+    radial-gradient(ellipse, transparent 52%, #02071785),
+    linear-gradient(0deg, #080d20, transparent 15%);
+}
+.heroVisual span {
+  position: absolute;
+  z-index: 1;
+  bottom: 18px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 9px 14px;
+  border: 1px solid #ffffff45;
+  border-radius: 40px;
+  color: #fff;
+  background: #070b21cc;
+  backdrop-filter: blur(12px);
+}
+.heroVisual:hover span {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.heroVisual:focus-visible {
+  outline-offset: -4px;
+}
+.studyBanner[data-uploaded] > div {
+  padding: 12px 32px 22px;
+}
+.studyBanner[data-uploaded] .sig {
+  float: left;
+  margin: 0 14px 8px 0;
+}
+.studyBanner[data-uploaded] small {
+  margin: 0 0 6px;
+  padding-top: 10px;
+  min-height: 44px;
+}
+@keyframes heroSettle {
+  from {
+    transform: scale(1.05);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+#Startups article img.projectart[data-uploaded] {
+  object-fit: contain;
+  background: radial-gradient(ellipse, #2a2153, #06091b);
+}
+@media (max-width: 660px) {
+  .studyBanner[data-uploaded] > div {
+    padding: 10px 20px 20px;
+  }
+  .heroVisual {
+    height: clamp(205px, 60vw, 330px);
+  }
+  .heroVisual span {
+    bottom: 8px;
+    right: 10px;
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+  .highlights .radar > .projectart {
+    height: 74%;
+  }
 }
