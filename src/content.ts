@@ -813,7 +813,7 @@ export const timeline = [
     year: 2026,
     stage: "Present",
     skills:
-      "RAG · Time-series analysis · Agentic workflows · Business modeling · n8n · Full-stack development · Data engineering · Digital logic · Product management · Digital marketing",
+      "RAG · Time-series analysis · Agentic workflows · Business modeling · n8n ·Enterprenurship  · Data engineering · Digital logic · Product management · AI & ML ",
     projects: [0, 1, 2, 5, 11, 12, 13],
     experience:
       "ITIDA / TIEC · Attijariwafa Bank Egypt · Rally-HUE · DEPI · Sprints × Microsoft · Freelancing",
@@ -821,6 +821,8 @@ export const timeline = [
       {
         title: "DevOpsDays Cairo · Sanad AI, Top 10 student teams",
         category: "Top 10",
+          image: "/public/projects/devops.webp",
+
       },
       {
         title: "Rally Egypt Entrepreneurship Competition · National Semi-Finalist",
