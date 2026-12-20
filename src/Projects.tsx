@@ -37,7 +37,7 @@ export function validLink(link?: string) {
     return false;
   }
 }
-export function Resources({ links }: { links: ProjectLinks }) {
+export function Resources({ links, demoLabel }: { links: ProjectLinks; demoLabel?: string }) {
   return (
     <div className="resources">
       {buttons.map(
@@ -45,7 +45,7 @@ export function Resources({ links }: { links: ProjectLinks }) {
           validLink(links[id]) && (
             <a key={id} href={links[id]} target="_blank" rel="noopener noreferrer">
               <Icon size={17} />
-              {label}
+              {id === "demo" && demoLabel ? demoLabel : label}
             </a>
           ),
       )}
@@ -239,11 +239,24 @@ export function CaseStudy({ project: p, close }: { project: Project; close: () =
               : "Portfolio illustration · Not a product screenshot"}
           </small>
         )}
+        {p.alias && <p className="projectAlias">{p.alias}</p>}
+        <Resources
+          links={p.links}
+          demoLabel={
+            p.signature === "ripple"
+              ? "Explore NUN"
+              : p.links.demo?.includes("drive.google.com")
+                ? "View Demo"
+                : undefined
+          }
+        />
         <div className="facts">
-          <div>
-            <small>Role</small>
-            <b>{p.role}</b>
-          </div>
+          {p.role && (
+            <div>
+              <small>Role</small>
+              <b>{p.role}</b>
+            </div>
+          )}
           <div>
             <small>Status</small>
             <b>{p.status}</b>
@@ -272,7 +285,14 @@ export function CaseStudy({ project: p, close }: { project: Project; close: () =
             {p.result}
           </div>
         )}
-        <Resources links={p.links} />
+        {p.media && (
+          <a href={p.media} className="studyMedia" target="_blank" rel="noopener noreferrer">
+            <img loading="lazy" src={p.media} alt={p.name + " · Project visual"} />
+            <span>
+              View full image <ArrowUpRight size={16} />
+            </span>
+          </a>
+        )}
         <button className="return" onClick={close}>
           <ArrowLeft size={18} />
           Back to gallery

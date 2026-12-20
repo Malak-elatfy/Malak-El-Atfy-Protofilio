@@ -10,9 +10,9 @@ Edit `src/content.ts`, then rebuild. `projects` is the central typed project cat
 "links": { "demo": "", "github": "", "video": "", "linkedin": "", "documentation": "", "pitch": "" }
 ```
 
-Paste full public HTTPS URLs between the quotes. Use `pitch` for pitch decks and `documentation` for supporting documents. `Resources` in `src/Projects.tsx` hides empty, malformed and non-HTTP(S) URLs, and opens valid destinations in a separate tab. Check public access manually before publishing. The CV only provided profile and portfolio URLs, not project destinations. The portfolio intentionally doesn't substitute social profiles for project-specific links.
+Paste full public HTTPS URLs between the quotes. Use `pitch` for pitch decks and `documentation` for supporting documents. `Resources` in `src/Projects.tsx` hides empty, malformed and non-HTTP(S) URLs, and opens valid destinations in a separate tab. Check public access manually before publishing. Project resources include owner-provided destinations and links from the earlier portfolio. The portfolio intentionally doesn't substitute social profiles for project-specific links.
 
-Append projects rather than sorting them: zero-based indices in `links` (skill-track mapping), `skills`, `timeline.projects` and `ventures` reference the project array. Keep `links` aligned with `tracks`. `timeline` drives both Journey and Achievements. The first dated result is in 2021. The 2020 entry documents learning, not competition results. `chapters` maps each year to three tracks and shared events. `photos` maps years to the 13 portfolio images in `public/journey`. `experience` groups internships/education, leadership, and training/events. Edit `socials`, `roles`, `bio` and `approach` here too.
+Append projects rather than sorting them: zero-based indices in `links` (skill-track mapping), `skills`, `timeline.projects` and `ventures` reference the project array. Keep `links` aligned with `tracks`. `timeline` drives both Journey and Achievements. The first dated result is in 2021. The 2020 entry documents learning, not competition results. `chapters` maps each year to three tracks and shared events. `photos` maps years to the portfolio images in `public/journey`. `experience` groups internships/education, leadership, and training/events. Edit `socials`, `roles`, `bio` and `approach` here too.
 
 ## Assets
 
