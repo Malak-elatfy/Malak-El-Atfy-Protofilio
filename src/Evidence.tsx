@@ -76,16 +76,14 @@ export function EvidenceImage({ item, full = false }: { item: Evidence; full?: b
 export function EvidenceGallery({
   items,
   onView,
-  feature = false,
 }: {
   items?: readonly Evidence[];
   onView: (item: Evidence) => void;
-  feature?: boolean;
 }) {
   if (!items?.length) return null;
   return (
-    <ul className={feature ? "m-0 grid w-full list-none gap-3 p-0" : "my-3 grid w-full list-none grid-cols-2 gap-3 p-0 md:grid-cols-[repeat(auto-fit,minmax(9rem,13rem))]"}>
-      {(feature ? items.slice(0, 1) : items).map((item) => (
+    <ul className="my-3 grid w-full list-none grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))] gap-3 p-0">
+      {items.map((item) => (
         <li key={item.src} className="min-w-0">
           <button
             type="button"

@@ -35,10 +35,12 @@ export function Milestone({
   year,
   index,
   open,
+  children,
 }: {
   year: number;
   index: number;
   open: (n: number) => void;
+  children?: React.ReactNode;
 }) {
   const y = timeline[year];
   return (
@@ -48,6 +50,7 @@ export function Milestone({
       </small>
       <h3>{y.milestones[index]?.title ?? y.stage}</h3>
       <p>{y.milestones[index]?.category ?? chapters[y.year].line}</p>
+      {children}
       <h4>Skills from this year</h4>
       <p>{y.skills}</p>
       {y.experience && (

@@ -65,17 +65,19 @@ export default function App() {
     [skill, setSkill] = useState(0),
     [tab, setTab] = useState(0),
     [milestone, setMilestone] = useState<number[] | null>(null),
-    [evidence, setEvidence] = useState<Evidence | null>(null);
+    [evidence, setEvidence] = useState<{ items: readonly Evidence[]; title: string } | null>(null);
   const { scrollYProgress } = useScroll();
   function show(y: number, i: number) {
     setMilestone([y, i]);
     dialog.current?.showModal();
+    if (dialog.current) dialog.current.scrollTop = 0;
   }
   const dialog = useRef<HTMLDialogElement>(null);
   const evidenceDialog = useRef<HTMLDialogElement>(null);
-  function viewEvidence(item: Evidence) {
-    setEvidence(item);
+  function viewEvidence(items: readonly Evidence[], title: string) {
+    setEvidence({ items, title });
     evidenceDialog.current?.showModal();
+    if (evidenceDialog.current) evidenceDialog.current.scrollTop = 0;
   }
   function open(i: number) {
     setVisited((old) => new Set(old).add(i));
@@ -264,8 +266,11 @@ export default function App() {
               <div key={i}>
                 <Trophy size={36} />
                 <small>{timeline[i].year}</small>
-                <h3>{timeline[i].milestones[0].title}</h3>
-                <EvidenceGallery items={awardEvidence[`${timeline[i].year}:0`]} onView={viewEvidence} feature />
+                <h3>
+                  <button type="button" className="min-h-11 text-left" aria-haspopup="dialog" onClick={() => show(i, 0)}>
+                    {timeline[i].milestones[0].title} <ArrowUpRight className="inline" size={16} aria-hidden="true" />
+                  </button>
+                </h3>
               </div>
             ))}
           </div>
@@ -286,12 +291,11 @@ export default function App() {
                         ({ title, category }, k) =>
                           category !== "Project" && (
                             <div key={title}>
-                              <button className="award" onClick={() => show(i, k)}>
+                              <button className="award min-h-11" aria-haspopup="dialog" onClick={() => show(i, k)}>
                                 <small>{category}</small>
                                 {title}
                                 <ArrowUpRight size={16} />
                               </button>
-                              <EvidenceGallery items={awardEvidence[`${year}:${k}`]} onView={viewEvidence} />
                             </div>
                           ),
                       )}
@@ -305,8 +309,11 @@ export default function App() {
             <p>{undatedAward}</p>
           </div>
           <div className="border-t border-white/15 pt-6">
-            <h3>Training Certificates</h3>
-            <EvidenceGallery items={trainingCertificates} onView={viewEvidence} />
+            <h3>
+              <button type="button" className="inline-flex min-h-11 items-center gap-2 text-left" aria-haspopup="dialog" onClick={() => viewEvidence(trainingCertificates, "Training Certificates")}>
+                Training Certificates <ArrowUpRight size={18} aria-hidden="true" />
+              </button>
+            </h3>
           </div>
         </section>
         <section className="wrap block" id="Experience">
@@ -318,23 +325,36 @@ export default function App() {
               </button>
             ))}
           </div>
-          {experience[tab].map(([date, org, role, desc]) => (
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="row"
-              key={`${org}:${role}`}
-            >
-              <strong>{date}</strong>
-              <div className="min-w-0 flex-1">
-                <small>{org}</small>
-                <h3>{role}</h3>
-                <p>{desc}</p>
-                <EvidenceGallery items={experienceEvidence[role] ?? experienceEvidence[org]} onView={viewEvidence} />
-              </div>
-            </motion.div>
-          ))}
+          {experience[tab].map(([date, org, role, desc]) => {
+            const items = experienceEvidence[role] ?? experienceEvidence[org];
+            return (
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="row"
+                key={`${org}:${role}`}
+              >
+                <strong>{date}</strong>
+                <div className="min-w-0 flex-1">
+                  <small>{org}</small>
+                  <h3>
+                    {items?.length ? (
+                      <button
+                        type="button"
+                        className="inline-flex min-h-11 items-center gap-2 text-left"
+                        aria-haspopup="dialog"
+                        onClick={() => viewEvidence(items, `${org} · ${role}`)}
+                      >
+                        {role} <ArrowUpRight size={16} className="shrink-0 text-[#92caff]" aria-hidden="true" />
+                      </button>
+                    ) : role}
+                  </h3>
+                  <p>{desc}</p>
+                </div>
+              </motion.div>
+            );
+          })}
         </section>
         <section id="Contact">
           <div className="wrap block">
@@ -360,6 +380,7 @@ export default function App() {
       </main>
       <dialog
         className={milestone ? undefined : "projectDialog"}
+        style={milestone ? { overflowY: "auto" } : undefined}
         onClose={(event) => {
           if (event.currentTarget.open) return;
           setProject(null);
@@ -376,7 +397,12 @@ export default function App() {
             <X />
           </button>
           {milestone ? (
-            <Milestone year={milestone[0]} index={milestone[1]} open={open} />
+            <Milestone year={milestone[0]} index={milestone[1]} open={open}>
+              <EvidenceGallery
+                items={awardEvidence[`${timeline[milestone[0]].year}:${milestone[1]}`]}
+                onView={(item) => viewEvidence([item], item.caption)}
+              />
+            </Milestone>
           ) : (
             project !== null && (
               <CaseStudy
@@ -389,24 +415,31 @@ export default function App() {
         </div>
       </dialog>
       <dialog
-        className="viewer overflow-y-auto"
-        aria-label="Photo and certificate viewer"
+        className="viewer"
+        style={{ overflowY: "auto" }}
+        aria-labelledby="evidence-title"
         ref={evidenceDialog}
+        onClose={(event) => { if (!event.currentTarget.open) setEvidence(null); }}
         onClick={(e) => {
           if (e.currentTarget === e.target) e.currentTarget.close();
         }}
       >
         {evidence && (
-          <figure className="relative bg-[#080e23] px-4 pt-16 pb-5 sm:px-6">
-            <button className="close grid size-11 place-items-center" autoFocus aria-label="Close image" onClick={() => evidenceDialog.current?.close()}>
+          <div className="relative bg-[#080e23] px-4 pt-16 pb-5 sm:px-6">
+            <button className="close grid size-11 place-items-center" autoFocus aria-label="Close photos and certificates" onClick={() => evidenceDialog.current?.close()}>
               <X size={22} />
             </button>
-            <EvidenceImage key={evidence.src} item={evidence} full />
-            <figcaption className="mt-4 text-center text-sm leading-relaxed text-[#e3ebff]">
-              <span className="mr-2 font-semibold text-[#92caff]">{evidence.kind}</span>
-              {evidence.caption}
-            </figcaption>
-          </figure>
+            <h3 id="evidence-title" className="mb-5 text-center">{evidence.title}</h3>
+            {evidence.items.map((item) => (
+              <figure key={item.src} className="mb-6">
+                <EvidenceImage item={item} full />
+                <figcaption className="mt-3 text-center text-sm leading-relaxed text-[#e3ebff]">
+                  <span className="mr-2 font-semibold text-[#92caff]">{item.kind}</span>
+                  {item.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         )}
       </dialog>
     </MotionConfig>
